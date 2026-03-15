@@ -53,6 +53,21 @@ export async function signIn(email: string, password: string) {
     return { success: true, user: data.user };
 }
 
+export async function signInWithGoogle() {
+    const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/account` : undefined
+        }
+    });
+
+    if (error) {
+        return { success: false, error: error.message };
+    }
+
+    return { success: true };
+}
+
 export async function signOut() {
     const { error } = await supabase.auth.signOut();
     if (error) {

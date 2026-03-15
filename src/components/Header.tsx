@@ -117,11 +117,23 @@ export default function Header() {
                     <div className="relative">
                         <button
                             onClick={() => user ? setIsAccountMenuOpen(!isAccountMenuOpen) : router.push("/login")}
-                            className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors p-2"
+                            className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors p-2 focus:outline-none"
                         >
                             <span className="sr-only">Account</span>
-                            <UserIcon className="h-6 w-6" />
-                            {user && <span className="absolute right-2 bottom-2 block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-950" />}
+                            {user?.user_metadata?.avatar_url ? (
+                                <div className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-transparent transition-all hover:ring-primary inline-block align-middle">
+                                    <Image 
+                                        src={user.user_metadata.avatar_url}
+                                        alt={user.user_metadata.full_name || "Profile"}
+                                        fill
+                                        className="object-cover"
+                                        sizes="32px"
+                                    />
+                                </div>
+                            ) : (
+                                <UserIcon className="h-6 w-6 inline-block align-middle" />
+                            )}
+                            {user && !user?.user_metadata?.avatar_url && <span className="absolute right-2 bottom-2 block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-950" />}
                         </button>
 
                         {user && isAccountMenuOpen && (
