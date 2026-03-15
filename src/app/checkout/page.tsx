@@ -6,7 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { createOrder } from "../actions/order";
+import { createOrder, verifyPaymentAndCreateOrder } from "../actions/order";
+import Script from "next/script";
 
 export default function CheckoutPage() {
     const { items, clearCart } = useCartStore();
@@ -23,6 +24,7 @@ export default function CheckoutPage() {
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
+    const [paymentMethod, setPaymentMethod] = useState<'online' | 'cod'>('online');
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -32,17 +34,98 @@ export default function CheckoutPage() {
         const formData = new FormData(e.currentTarget);
 
         try {
-            const result = await createOrder(formData, items, { subtotal, shipping, total: orderTotal }, user?.id || null);
+            if (paymentMethod === 'online') {
+                // 1. Create Razorpay order on our server
+                const orderRes = await fetch("/api/razorpay/create-order", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ amount: orderTotal }),
+                });
 
-            if (result.success) {
-                clearCart();
-                router.push('/checkout/success');
+                const orderData = await orderRes.json();
+
+                if (!orderData.success) {
+                    setSubmitError(orderData.error || "Failed to initiate payment");
+                    setIsSubmitting(false);
+                    return;
+                }
+
+                // 2. Open Razorpay Checkout Window
+                const options = {
+                    key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+                    amount: orderData.amount,
+                    currency: orderData.currency,
+                    name: "MenzoHub",
+                    description: "MenzoHub Order",
+                    order_id: orderData.orderId,
+                    handler: async function (response: any) {
+                        try {
+                            setIsSubmitting(true);
+                            const verificationResult = await verifyPaymentAndCreateOrder(
+                                response.razorpay_order_id,
+                                response.razorpay_payment_id,
+                                response.razorpay_signature,
+                                formData,
+                                items,
+                                { subtotal, shipping, total: orderTotal },
+                                user?.id || null
+                            );
+
+                            if (verificationResult.success) {
+                                clearCart();
+                                router.push('/checkout/success');
+                            } else {
+                                setSubmitError(verificationResult.error || "Payment verification failed.");
+                                setIsSubmitting(false);
+                            }
+                        } catch (err) {
+                            setSubmitError("Failed to verify payment. Please contact support.");
+                            setIsSubmitting(false);
+                        }
+                    },
+                    prefill: {
+                        name: formData.get("full-name") as string,
+                        email: formData.get("email-address") as string,
+                        contact: formData.get("phone") as string,
+                    },
+                    theme: {
+                        color: "#D80000",
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            setIsSubmitting(false);
+                        }
+                    }
+                };
+
+                const rzp = new (window as any).Razorpay(options);
+                rzp.on('payment.failed', function (response: any) {
+                    setSubmitError(response.error.description || "Payment failed");
+                    setIsSubmitting(false);
+                });
+                rzp.open();
             } else {
-                setSubmitError(result.error);
+                // Cash on Delivery specific flow
+                const result = await createOrder(
+                    formData, 
+                    items, 
+                    { subtotal, shipping, total: orderTotal }, 
+                    user?.id || null,
+                    undefined,
+                    'cod'
+                );
+
+                if (result.success) {
+                    clearCart();
+                    router.push('/checkout/success');
+                } else {
+                    setSubmitError(result.error);
+                    setIsSubmitting(false);
+                }
             }
+
         } catch (err) {
             setSubmitError("An unexpected error occurred. Please try again.");
-        } finally {
             setIsSubmitting(false);
         }
     };
@@ -64,6 +147,7 @@ export default function CheckoutPage() {
 
     return (
         <div className="bg-black min-h-screen">
+            <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
             <div className="mx-auto max-w-2xl px-4 pt-16 pb-24 sm:px-6 lg:max-w-7xl lg:px-8">
                 <h2 className="sr-only">Checkout</h2>
 
@@ -191,12 +275,48 @@ export default function CheckoutPage() {
                             </div>
                         </div>
 
-                        {/* Payment Information Placeholder */}
+                        {/* Payment Information Options */}
                         <div className="mt-10 border-t border-zinc-800 pt-10">
-                            <h2 className="text-lg font-black italic tracking-widest uppercase text-white">Payment</h2>
-                            <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500 italic">
-                                This is a demo store. No actual payment will be processed.
-                            </p>
+                            <h2 className="text-lg font-black italic tracking-widest uppercase text-white mb-4">Payment Method</h2>
+                            <div className="space-y-4">
+                                <label className="flex items-center p-4 border border-zinc-800 rounded-lg cursor-pointer hover:bg-zinc-900 transition-colors">
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="online"
+                                        checked={paymentMethod === 'online'}
+                                        onChange={() => setPaymentMethod('online')}
+                                        className="h-4 w-4 text-primary focus:ring-primary border-zinc-800 bg-black"
+                                    />
+                                    <div className="ml-3 flex flex-col">
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-white italic">
+                                            Online Payment (Razorpay)
+                                        </span>
+                                        <span className="text-[10px] font-bold tracking-[0.1em] text-zinc-500 uppercase mt-1">
+                                            Pay securely via UPI, Cards, or NetBanking.
+                                        </span>
+                                    </div>
+                                </label>
+
+                                <label className="flex items-center p-4 border border-zinc-800 rounded-lg cursor-pointer hover:bg-zinc-900 transition-colors">
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="cod"
+                                        checked={paymentMethod === 'cod'}
+                                        onChange={() => setPaymentMethod('cod')}
+                                        className="h-4 w-4 text-primary focus:ring-primary border-zinc-800 bg-black"
+                                    />
+                                    <div className="ml-3 flex flex-col">
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-white italic">
+                                            Cash on Delivery (COD)
+                                        </span>
+                                        <span className="text-[10px] font-bold tracking-[0.1em] text-zinc-500 uppercase mt-1">
+                                            Pay in cash when your order arrives.
+                                        </span>
+                                    </div>
+                                </label>
+                            </div>
                         </div>
                     </div>
 
