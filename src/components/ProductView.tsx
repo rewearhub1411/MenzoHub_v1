@@ -75,7 +75,7 @@ export default function ProductView({ product }: ProductViewProps) {
                     <div>
                         <h3 className="text-[10px] font-black uppercase tracking-widest text-white italic">Shipping</h3>
                         <p className="mt-2 text-[10px] font-bold text-zinc-400 uppercase leading-loose">
-                            Free shipping over ₹2,499<br />
+                            Free shipping over ₹999<br />
                             Delivery in 3-5 Working Days
                         </p>
                     </div>

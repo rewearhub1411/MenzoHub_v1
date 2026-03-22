@@ -110,7 +110,7 @@ export default function AdminUsers() {
                                             <td className="px-6 py-5">
                                                 <p className="text-xs font-bold text-zinc-600 dark:text-zinc-400 flex items-center gap-1">
                                                     <CalendarIcon className="h-3 w-3" />
-                                                    {new Date(user.created_at).toLocaleDateString()}
+                                                    {new Date(user.updated_at).toLocaleDateString()}
                                                 </p>
                                             </td>
                                             <td className="px-6 py-5 text-right">

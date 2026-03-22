@@ -1,11 +1,11 @@
 "use server";
 
 import { supabase } from "@/lib/supabase";
-import { isAdmin } from "@/lib/auth-actions";
+import { isAdminServer } from "@/lib/auth-server";
 
 export async function getDashboardStats() {
     try {
-        const isAdminUser = await isAdmin();
+        const isAdminUser = await isAdminServer();
         if (!isAdminUser) throw new Error("Unauthorized");
 
         // 1. Fetch Total Revenue & Total Orders

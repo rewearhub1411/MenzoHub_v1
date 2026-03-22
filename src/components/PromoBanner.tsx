@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { XMarkIcon, ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 
 const messages = [
-    "Free shipping on all orders over ₹2,499",
+    "Free shipping on all orders over ₹999",
     "New Arrivals: The Summer '26 Collection is here",
     "Sign up for our newsletter and get 10% off",
 ];

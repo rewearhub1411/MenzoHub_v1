@@ -46,6 +46,25 @@ export default function MiniCart() {
                                 </div>
                             </div>
 
+                            {/* Free Shipping Progress Bar */}
+                            {items.length > 0 && (
+                                <div className="bg-zinc-900/30 border-b border-zinc-900 px-4 py-4 sm:px-6">
+                                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] mb-3 text-center transition-colors">
+                                        {subtotal < 999 ? (
+                                            <span className="text-zinc-400">Add <span className="text-white font-black italic">₹{(999 - subtotal).toLocaleString('en-IN', { minimumFractionDigits: 0 })}</span> more to get <span className="text-primary font-black italic">FREE Shipping 🚚</span></span>
+                                        ) : (
+                                            <span className="text-emerald-500 font-black italic">Congratulations! You unlocked FREE Shipping 🎉</span>
+                                        )}
+                                    </div>
+                                    <div className="h-1.5 w-full bg-black rounded-full overflow-hidden border border-zinc-900 shadow-inner">
+                                        <div 
+                                            className={`h-full transition-all duration-700 ease-out ${subtotal < 999 ? 'bg-primary' : 'bg-emerald-500'}`}
+                                            style={{ width: `${Math.min(100, (subtotal / 999) * 100)}%` }}
+                                        />
+                                    </div>
+                                </div>
+                            )}
+
                             <div className="mt-8 flex-1 overflow-y-auto px-4 sm:px-6">
                                 {items.length === 0 ? (
                                     <div className="flex flex-col items-center justify-center h-full text-center">

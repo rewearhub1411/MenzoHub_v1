@@ -19,7 +19,7 @@ export default function CheckoutPage() {
         0
     );
 
-    const shipping = subtotal >= 2499 ? 0 : 150;
+    const shipping = subtotal >= 999 ? 0 : 149;
     const orderTotal = subtotal + shipping;
 
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -73,7 +73,7 @@ export default function CheckoutPage() {
 
                             if (verificationResult.success) {
                                 clearCart();
-                                router.push('/checkout/success');
+                                router.push(`/checkout/success?tracking=${verificationResult.trackingId}`);
                             } else {
                                 setSubmitError(verificationResult.error || "Payment verification failed.");
                                 setIsSubmitting(false);
@@ -117,7 +117,7 @@ export default function CheckoutPage() {
 
                 if (result.success) {
                     clearCart();
-                    router.push('/checkout/success');
+                    router.push(`/checkout/success?tracking=${result.trackingId}`);
                 } else {
                     setSubmitError(result.error);
                     setIsSubmitting(false);

@@ -1,7 +1,7 @@
 "use server";
 
 import { supabase } from "@/lib/supabase";
-import { isAdmin } from "@/lib/auth-actions";
+import { isAdminServer } from "@/lib/auth-server";
 
 import crypto from 'crypto';
 
@@ -37,7 +37,8 @@ export async function createOrder(
             total: orderTotalDetails.total,
             total_amount: orderTotalDetails.total,
             status: razorpayDetails ? 'paid' : 'pending',
-            payment_method: paymentMethod
+            payment_method: paymentMethod,
+            tracking_id: 'MH-TRK-' + crypto.randomBytes(4).toString('hex').toUpperCase()
         };
 
         if (razorpayDetails) {
@@ -77,7 +78,13 @@ export async function createOrder(
             throw itemsError;
         }
 
-        return { success: true, orderId: orderData.id };
+        // 4. Clear the cart from DB for logged-in users
+        if (userId) {
+            const { error: clearError } = await supabase.from('cart_items').delete().eq('user_id', userId);
+            if (clearError) console.error("Failed to clear cart items from DB:", clearError);
+        }
+
+        return { success: true, orderId: orderData.id, trackingId: orderData.tracking_id || orderPayload.tracking_id };
     } catch (error: any) {
         console.error("Error creating order:", error);
         return { success: false, error: error.message || "Failed to create order. Please try again." };
@@ -141,7 +148,7 @@ export async function getUserOrders(userId: string) {
 
 export async function getAllOrders() {
     try {
-        const isAdminUser = await isAdmin();
+        const isAdminUser = await isAdminServer();
         if (!isAdminUser) throw new Error("Unauthorized");
 
         const { data, error } = await supabase
@@ -163,7 +170,7 @@ export async function getAllOrders() {
 
 export async function updateOrderStatus(orderId: string, status: string) {
     try {
-        const isAdminUser = await isAdmin();
+        const isAdminUser = await isAdminServer();
         if (!isAdminUser) throw new Error("Unauthorized");
 
         const { error } = await supabase
@@ -177,5 +184,28 @@ export async function updateOrderStatus(orderId: string, status: string) {
     } catch (error: any) {
         console.error("Error updating order status:", error);
         return { success: false, error: error.message || "Failed to update status." };
+    }
+}
+
+export async function trackOrder(trackingId: string, email: string) {
+    try {
+        const { data, error } = await supabase
+            .from('orders')
+            .select(`
+                *,
+                order_items (*)
+            `)
+            .eq('tracking_id', trackingId.trim())
+            .eq('email', email.trim().toLowerCase())
+            .single();
+
+        if (error || !data) {
+            return { success: false, error: "Order not found. Please double-check your tracking ID and email address. Note: it must exactly match your email on the order." };
+        }
+
+        return { success: true, order: data };
+    } catch (error: any) {
+        console.error("Error tracking order:", error);
+        return { success: false, error: error.message || "Failed to fetch tracking details." };
     }
 }
