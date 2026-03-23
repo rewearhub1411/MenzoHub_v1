@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from 'next/image';
-import { ShoppingBagIcon, MagnifyingGlassIcon, UserIcon, HeartIcon } from "@heroicons/react/24/outline";
+import { ShoppingBagIcon, MagnifyingGlassIcon, UserIcon, HeartIcon, SunIcon, MoonIcon } from "@heroicons/react/24/outline";
+import { useTheme } from "@/components/ThemeProvider";
 import { useCartStore } from "@/store/cartStore";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { useAuthStore } from "@/store/authStore";
@@ -18,7 +19,17 @@ export default function Header() {
     const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [isHydrated, setIsHydrated] = useState(false);
+    const { theme, toggleTheme } = useTheme();
+    const [isScrolled, setIsScrolled] = useState(false);
     const router = useRouter();
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 10);
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     // Handle Hydration
     useEffect(() => {
@@ -39,7 +50,11 @@ export default function Header() {
     };
 
     return (
-        <header className="sticky top-0 z-50 w-full bg-black border-b border-zinc-800 shadow-sm transition-all duration-300">
+        <header className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${
+            isScrolled 
+            ? "bg-background/80 backdrop-blur-md border-border shadow-lg" 
+            : "bg-transparent border-transparent"
+        }`}>
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                 {/* Logo */}
                 <div className="flex flex-1 items-center">
@@ -58,17 +73,17 @@ export default function Header() {
 
                 {/* Desktop Navigation */}
                 <nav className="hidden md:flex flex-1 justify-center gap-8">
-                    <Link href="/" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors uppercase tracking-widest italic">
+                    <Link href="/products" className="text-xs font-bold text-foreground/70 hover:text-primary transition-colors uppercase tracking-[0.2em]">
                         New Arrivals
                     </Link>
-                    <Link href="/products" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors uppercase tracking-widest italic">
-                        Men
+                    <Link href="/products" className="text-xs font-bold text-foreground/70 hover:text-primary transition-colors uppercase tracking-[0.2em]">
+                        Shop All
                     </Link>
-                    <Link href="/products" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors uppercase tracking-widest italic">
-                        Women
-                    </Link>
-                    <Link href="/products" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors uppercase tracking-widest italic">
+                    <Link href="/products" className="text-xs font-bold text-foreground/70 hover:text-primary transition-colors uppercase tracking-[0.2em]">
                         Accessories
+                    </Link>
+                    <Link href="/products" className="text-xs font-bold text-foreground/70 hover:text-primary transition-colors uppercase tracking-[0.2em]">
+                        Collections
                     </Link>
                 </nav>
 
@@ -172,14 +187,27 @@ export default function Header() {
                     </div>
                     <button
                         onClick={openCart}
-                        className="group relative flex items-center text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors p-2"
+                        className="group relative flex items-center text-foreground/70 hover:text-primary transition-colors p-2"
                     >
                         <span className="sr-only">Cart</span>
                         <ShoppingBagIcon className="h-6 w-6" />
                         {isHydrated && cartItemCount > 0 && (
-                            <span className="absolute right-1 top-1 flex h-4.5 w-4.5 min-w-[1.125rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-white shadow-lg shadow-red-500/20">
+                            <span className="absolute right-1 top-1 flex h-4.5 w-4.5 min-w-[1.125rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-white shadow-lg shadow-primary/20">
                                 {cartItemCount}
                             </span>
+                        )}
+                    </button>
+
+                    {/* Theme Toggle */}
+                    <button
+                        onClick={toggleTheme}
+                        className="flex items-center justify-center p-2 rounded-full hover:bg-foreground/10 transition-colors text-foreground/70 hover:text-primary"
+                        aria-label="Toggle Theme"
+                    >
+                        {theme === 'dark' ? (
+                            <SunIcon className="h-6 w-6" />
+                        ) : (
+                            <MoonIcon className="h-6 w-6" />
                         )}
                     </button>
                 </div>

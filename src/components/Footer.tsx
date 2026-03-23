@@ -55,11 +55,11 @@ const navigation = {
 
 export default function Footer() {
     return (
-        <footer className="bg-black border-t border-zinc-900" aria-labelledby="footer-heading">
+        <footer className="bg-card border-t border-border" aria-labelledby="footer-heading">
             <h2 id="footer-heading" className="sr-only">Footer</h2>
 
             {/* Newsletter Section */}
-            <div className="mx-auto max-w-7xl px-6 pt-16 pb-12 lg:px-8 border-b border-zinc-900">
+            <div className="mx-auto max-w-7xl px-6 pt-16 pb-12 lg:px-8 border-b border-border">
                 <div className="xl:grid xl:grid-cols-3 xl:gap-8">
                     <div className="space-y-8 xl:col-span-1">
                         <Link href="/" className="flex items-center gap-2 group">
