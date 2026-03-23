@@ -18,15 +18,6 @@ const sortOptions = [
     { name: "Price: High to Low", value: "price-high-low" },
 ];
 
-const categories = [
-    "All",
-    "Men's Essentials",
-    "Outerwear",
-    "Bottoms",
-    "Shirts",
-    "Athleisure",
-    "Accessories"
-];
 
 function ProductsContent() {
     const searchParams = useSearchParams();
@@ -52,6 +43,12 @@ function ProductsContent() {
         loadProducts();
     }, []);
 
+    // Derive dynamic categories from loaded products
+    const dynamicCategories = useMemo(() => {
+        const cats = Array.from(new Set(allProducts.map(p => p.category?.trim().toUpperCase()).filter(Boolean)));
+        return ["All", ...cats];
+    }, [allProducts]);
+
     // Filtering logic
     const filteredProducts = useMemo(() => {
         let result = [...allProducts];
@@ -66,7 +63,7 @@ function ProductsContent() {
 
         // Category filter
         if (selectedCategory !== "All") {
-            result = result.filter(p => p.category === selectedCategory);
+            result = result.filter(p => p.category?.trim().toUpperCase() === selectedCategory);
         }
 
         // Sorting
@@ -125,7 +122,7 @@ function ProductsContent() {
                             <div>
                                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 mb-6 italic">Categories</h3>
                                 <div className="space-y-3">
-                                    {categories.map((category) => (
+                                    {dynamicCategories.map((category) => (
                                         <button
                                             key={category}
                                             type="button"
@@ -209,7 +206,7 @@ function ProductsContent() {
                             <div>
                                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 mb-6 italic">Categories</h3>
                                 <div className="grid grid-cols-1 gap-2">
-                                    {categories.map(cat => (
+                                    {dynamicCategories.map(cat => (
                                         <button
                                             key={cat}
                                             onClick={() => { setSelectedCategory(cat); setIsFilterOpen(false); }}
