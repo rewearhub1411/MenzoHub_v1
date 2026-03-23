@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 
 export async function getProducts() {
     try {
-        const supabase = await createServerClient();
+        const supabase = await createServerClient(false);
         const { data, error } = await supabase
             .from('products')
             .select('*')
@@ -22,7 +22,7 @@ export async function getProducts() {
 
 export async function getProduct(productId: string) {
     try {
-        const supabase = await createServerClient();
+        const supabase = await createServerClient(false);
         const { data, error } = await supabase
             .from('products')
             .select('*')

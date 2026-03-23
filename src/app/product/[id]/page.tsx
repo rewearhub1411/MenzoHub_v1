@@ -6,36 +6,44 @@ import RelatedProducts from "@/components/RelatedProducts";
 import Link from "next/link";
 import { Metadata } from "next";
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-    const { id } = await params;
-    let product: Product | undefined;
+type PageProps = {
+    params: Promise<{ id: string }>;
+};
 
-    if (id.includes('-')) {
-        const result = await getProduct(id);
-        if (result.success && result.product) {
-            product = mapSupabaseProduct(result.product);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+    try {
+        const { id } = await params;
+        let product: Product | undefined;
+
+        if (id.includes('-')) {
+            const result = await getProduct(id);
+            if (result.success && result.product) {
+                product = mapSupabaseProduct(result.product);
+            }
+        } else {
+            product = getProductById(id);
         }
-    } else {
-        product = getProductById(id);
-    }
 
-    if (!product) {
+        if (!product) {
+            return {
+                title: "Product Not Found | MenzoHub",
+            };
+        }
+
+        const price = typeof product.price === 'number' ? `₹${product.price.toLocaleString()}` : product.price;
+
         return {
-            title: "Product Not Found | MenzoHub",
+            title: `${product.name} | MenzoHub Jabalpur`,
+            description: `${product.name} at ${price}. ${product.description?.slice(0, 150) || ""}... Shop premium men's wear in Jabalpur at ITI Chungi Naka.`,
+            openGraph: {
+                title: `${product.name} | MenzoHub`,
+                description: product.description?.slice(0, 160) || "",
+                images: [{ url: product.imageSrc }],
+            },
         };
+    } catch (e) {
+        return { title: "Product Detail | MenzoHub" };
     }
-
-    const price = typeof product.price === 'number' ? `₹${product.price.toLocaleString()}` : product.price;
-
-    return {
-        title: `${product.name} | MenzoHub Jabalpur`,
-        description: `${product.name} at ${price}. ${product.description.slice(0, 150)}... Shop premium men's wear in Jabalpur at ITI Chungi Naka.`,
-        openGraph: {
-            title: `${product.name} | MenzoHub`,
-            description: product.description.slice(0, 160),
-            images: [{ url: product.imageSrc }],
-        },
-    };
 }
 
 export async function generateStaticParams() {
@@ -44,19 +52,24 @@ export async function generateStaticParams() {
     }));
 }
 
-export default async function ProductPage({ params }: { params: { id: string } }) {
+export default async function ProductPage({ params }: PageProps) {
     const { id } = await params;
-
     let product: Product | undefined;
 
-    // Check if it's a UUID (Supabase ID usually contains hyphens)
-    if (id.includes('-')) {
-        const result = await getProduct(id);
-        if (result.success && result.product) {
-            product = mapSupabaseProduct(result.product);
+    try {
+        // Check if it's a UUID (Supabase ID usually contains hyphens)
+        if (id.includes('-')) {
+            const result = await getProduct(id);
+            if (result.success && result.product) {
+                product = mapSupabaseProduct(result.product);
+            } else if (result.error) {
+                console.error("ProductPage: Fetch error:", result.error);
+            }
+        } else {
+            product = getProductById(id);
         }
-    } else {
-        product = getProductById(id);
+    } catch (err) {
+        console.error("ProductPage: Unexpected error during fetch:", err);
     }
 
     if (!product) {
