@@ -71,7 +71,7 @@ export default function AdminOrders() {
             case 'shipped': return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800';
             case 'pending': return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-800';
             case 'cancelled': return 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800';
-            default: return 'bg-zinc-50 text-zinc-600 border-zinc-200 dark:bg-zinc-800/50 dark:text-zinc-400 dark:border-zinc-800';
+            default: return 'bg-zinc-50 text-zinc-600 border-zinc-200 dark:bg-zinc-800/50 dark:text-text-secondary dark:border-border';
         }
     };
 
@@ -79,10 +79,10 @@ export default function AdminOrders() {
         <AdminLayout>
             <div className="space-y-8 relative">
                 <div>
-                    <h1 className="text-4xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase italic">
+                    <h1 className="text-4xl font-black tracking-tighter text-zinc-900 dark:text-foreground uppercase italic">
                         Orders
                     </h1>
-                    <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest mt-2">
+                    <p className="text-sm font-bold text-text-secondary uppercase tracking-widest mt-2">
                         Process and track customer orders
                     </p>
                 </div>
@@ -90,19 +90,19 @@ export default function AdminOrders() {
                 <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
                     {/* Search */}
                     <div className="relative w-full max-w-md">
-                        <MagnifyingGlassIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
+                        <MagnifyingGlassIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-secondary" />
                         <input
                             type="text"
                             placeholder="Search by Tracking ID, Name, Email..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full rounded-2xl border-zinc-200 py-3 pl-12 pr-4 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:ring-white transition-all outline-none"
+                            className="w-full rounded-2xl border-zinc-200 py-3 pl-12 pr-4 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-card dark:text-foreground dark:focus:ring-foreground transition-all outline-none"
                         />
                     </div>
 
                     <button
                         onClick={() => setSortAsc(!sortAsc)}
-                        className="flex items-center gap-2 px-4 py-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl text-[10px] font-black uppercase tracking-widest text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                        className="flex items-center gap-2 px-4 py-3 bg-white dark:bg-card border border-zinc-200 dark:border-border rounded-2xl text-[10px] font-black uppercase tracking-widest text-zinc-900 dark:text-foreground hover:bg-zinc-50 dark:hover:bg-card transition-colors"
                     >
                         {sortAsc ? <BarsArrowUpIcon className="h-4 w-4" /> : <BarsArrowDownIcon className="h-4 w-4" />}
                         Sort Date: {sortAsc ? "Oldest First" : "Newest First"}
@@ -115,11 +115,11 @@ export default function AdminOrders() {
                     </div>
                 )}
 
-                <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
+                <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-border dark:bg-card overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm border-separate border-spacing-y-2">
                             <thead>
-                                <tr className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.2em]">
+                                <tr className="text-[10px] font-black text-text-secondary uppercase tracking-[0.2em]">
                                     <th className="px-6 pb-2">Tracking ID</th>
                                     <th className="px-6 pb-2">Customer</th>
                                     <th className="px-6 pb-2">Items</th>
@@ -137,7 +137,7 @@ export default function AdminOrders() {
                                     ))
                                 ) : filteredAndSortedOrders.length > 0 ? (
                                     filteredAndSortedOrders.map((order) => (
-                                        <tr key={order.id} className="group transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+                                        <tr key={order.id} className="group transition-all hover:bg-zinc-50 dark:hover:bg-card/50">
                                             <td className="px-6 py-5">
                                                 <button 
                                                     onClick={() => setSelectedOrder(order)}
@@ -147,19 +147,19 @@ export default function AdminOrders() {
                                                 </button>
                                             </td>
                                             <td className="px-6 py-5">
-                                                <p className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-tight">
+                                                <p className="text-sm font-bold text-zinc-900 dark:text-foreground uppercase tracking-tight">
                                                     {order.full_name}
                                                 </p>
-                                                <p className="text-[10px] font-bold text-zinc-400 truncate max-w-[150px]">
+                                                <p className="text-[10px] font-bold text-text-secondary truncate max-w-[150px]">
                                                     {order.email}
                                                 </p>
                                             </td>
                                             <td className="px-6 py-5">
-                                                <span className="text-xs font-bold text-zinc-600 dark:text-zinc-400">
+                                                <span className="text-xs font-bold text-zinc-600 dark:text-text-secondary">
                                                     {order.order_items?.length || 0} items
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-5 font-black text-zinc-900 dark:text-white italic">
+                                            <td className="px-6 py-5 font-black text-zinc-900 dark:text-foreground italic">
                                                 ₹{order.total_amount.toLocaleString()}
                                             </td>
                                             <td className="px-6 py-5">
@@ -168,7 +168,7 @@ export default function AdminOrders() {
                                                 </span>
                                             </td>
                                             <td className="px-6 py-5 text-right">
-                                                <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+                                                <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">
                                                     {new Date(order.created_at).toLocaleDateString()}
                                                 </p>
                                             </td>
@@ -176,7 +176,7 @@ export default function AdminOrders() {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={6} className="px-6 py-12 text-center text-zinc-400 font-bold uppercase tracking-widest italic">
+                                        <td colSpan={6} className="px-6 py-12 text-center text-text-secondary font-bold uppercase tracking-widest italic">
                                             No orders found
                                         </td>
                                     </tr>
@@ -189,14 +189,14 @@ export default function AdminOrders() {
                 {/* Selected Order Modal */}
                 {selectedOrder && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-                        <div className="bg-white dark:bg-zinc-950 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
-                            <div className="sticky top-0 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 p-6 flex items-center justify-between z-10">
+                        <div className="bg-white dark:bg-background w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-zinc-200 dark:border-border shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+                            <div className="sticky top-0 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-border p-6 flex items-center justify-between z-10">
                                 <div>
-                                    <h2 className="text-2xl font-black italic uppercase tracking-tighter text-zinc-900 dark:text-white">
+                                    <h2 className="text-2xl font-black italic uppercase tracking-tighter text-zinc-900 dark:text-foreground">
                                         Order Details
                                     </h2>
                                     <div className="flex items-center gap-3 mt-1">
-                                        <span className="text-[10px] font-bold tracking-widest uppercase text-zinc-500">Tracking:</span>
+                                        <span className="text-[10px] font-bold tracking-widest uppercase text-text-secondary">Tracking:</span>
                                         <span className="text-xs font-black tracking-widest uppercase italic text-primary bg-primary/10 px-2 py-0.5 rounded">
                                             {selectedOrder.tracking_id || "N/A"}
                                         </span>
@@ -206,7 +206,7 @@ export default function AdminOrders() {
                                     <select
                                         value={selectedOrder.status}
                                         onChange={(e) => handleStatusUpdate(selectedOrder.id, e.target.value)}
-                                        className="bg-zinc-100 dark:bg-zinc-900 border-none rounded-xl text-[10px] font-black uppercase tracking-widest py-2 px-4 focus:ring-2 focus:ring-primary outline-none cursor-pointer text-zinc-900 dark:text-white"
+                                        className="bg-zinc-100 dark:bg-card border-none rounded-xl text-[10px] font-black uppercase tracking-widest py-2 px-4 focus:ring-2 focus:ring-primary outline-none cursor-pointer text-zinc-900 dark:text-foreground"
                                     >
                                         <option value="pending">Status: Pending</option>
                                         <option value="shipped">Status: Shipped</option>
@@ -215,7 +215,7 @@ export default function AdminOrders() {
                                     </select>
                                     <button 
                                         onClick={() => setSelectedOrder(null)}
-                                        className="p-2 text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
+                                        className="p-2 text-text-secondary hover:text-zinc-900 dark:hover:text-foreground hover:bg-zinc-100 dark:hover:bg-card rounded-full transition-colors"
                                     >
                                         <XMarkIcon className="h-6 w-6" />
                                     </button>
@@ -225,28 +225,28 @@ export default function AdminOrders() {
                             <div className="p-6 md:p-8 space-y-8">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     {/* Customer block */}
-                                    <div className="bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl p-6 border border-zinc-200 dark:border-zinc-800">
-                                        <h3 className="text-[10px] font-black tracking-widest uppercase text-zinc-400 mb-4 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+                                    <div className="bg-zinc-50 dark:bg-card/50 rounded-2xl p-6 border border-zinc-200 dark:border-border">
+                                        <h3 className="text-[10px] font-black tracking-widest uppercase text-text-secondary mb-4 border-b border-zinc-200 dark:border-border pb-2">
                                             Customer Information
                                         </h3>
                                         <div className="space-y-3">
                                             <div>
-                                                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Name</p>
-                                                <p className="text-sm font-bold text-zinc-900 dark:text-white">{selectedOrder.full_name}</p>
+                                                <p className="text-xs font-bold text-text-secondary uppercase tracking-widest">Name</p>
+                                                <p className="text-sm font-bold text-zinc-900 dark:text-foreground">{selectedOrder.full_name}</p>
                                             </div>
                                             <div>
-                                                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Email</p>
-                                                <p className="text-sm font-bold text-zinc-900 dark:text-zinc-300">{selectedOrder.email}</p>
+                                                <p className="text-xs font-bold text-text-secondary uppercase tracking-widest">Email</p>
+                                                <p className="text-sm font-bold text-zinc-900 dark:text-foreground/80">{selectedOrder.email}</p>
                                             </div>
                                             <div>
-                                                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Payment Method</p>
+                                                <p className="text-xs font-bold text-text-secondary uppercase tracking-widest">Payment Method</p>
                                                 <p className="text-sm font-black uppercase italic tracking-widest text-primary">
                                                     {selectedOrder.payment_method === 'cod' ? 'Cash on Delivery' : 'Online'}
                                                 </p>
                                             </div>
                                             <div>
-                                                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Date Placed</p>
-                                                <p className="text-sm font-bold text-zinc-900 dark:text-zinc-300">
+                                                <p className="text-xs font-bold text-text-secondary uppercase tracking-widest">Date Placed</p>
+                                                <p className="text-sm font-bold text-zinc-900 dark:text-foreground/80">
                                                     {new Date(selectedOrder.created_at).toLocaleString()}
                                                 </p>
                                             </div>
@@ -254,16 +254,16 @@ export default function AdminOrders() {
                                     </div>
 
                                     {/* Shipping block */}
-                                    <div className="bg-zinc-50 dark:bg-zinc-900/50 rounded-2xl p-6 border border-zinc-200 dark:border-zinc-800">
-                                        <h3 className="text-[10px] font-black tracking-widest uppercase text-zinc-400 mb-4 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+                                    <div className="bg-zinc-50 dark:bg-card/50 rounded-2xl p-6 border border-zinc-200 dark:border-border">
+                                        <h3 className="text-[10px] font-black tracking-widest uppercase text-text-secondary mb-4 border-b border-zinc-200 dark:border-border pb-2">
                                             Fulfillment Details
                                         </h3>
                                         <div className="space-y-3">
                                             <div>
-                                                <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Delivery Address</p>
-                                                <p className="text-sm font-bold text-zinc-900 dark:text-zinc-300 mt-1">{selectedOrder.address}</p>
-                                                <p className="text-sm font-bold text-zinc-900 dark:text-zinc-300">{selectedOrder.city}, {selectedOrder.state}</p>
-                                                <p className="text-sm font-bold text-zinc-900 dark:text-zinc-300">{selectedOrder.postal_code}</p>
+                                                <p className="text-xs font-bold text-text-secondary uppercase tracking-widest">Delivery Address</p>
+                                                <p className="text-sm font-bold text-zinc-900 dark:text-foreground/80 mt-1">{selectedOrder.address}</p>
+                                                <p className="text-sm font-bold text-zinc-900 dark:text-foreground/80">{selectedOrder.city}, {selectedOrder.state}</p>
+                                                <p className="text-sm font-bold text-zinc-900 dark:text-foreground/80">{selectedOrder.postal_code}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -271,45 +271,45 @@ export default function AdminOrders() {
 
                                 {/* Order Items Table */}
                                 <div>
-                                    <h3 className="text-[10px] font-black tracking-widest uppercase text-zinc-400 mb-4 border-b border-zinc-200 dark:border-zinc-800 pb-2">
+                                    <h3 className="text-[10px] font-black tracking-widest uppercase text-text-secondary mb-4 border-b border-zinc-200 dark:border-border pb-2">
                                         Ordered Items
                                     </h3>
-                                    <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                                    <div className="rounded-xl border border-zinc-200 dark:border-border bg-white dark:bg-card overflow-hidden">
                                         <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
                                             {selectedOrder.order_items?.map((item: any) => (
-                                                <li key={item.id} className="p-4 flex flex-col sm:flex-row gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+                                                <li key={item.id} className="p-4 flex flex-col sm:flex-row gap-4 hover:bg-zinc-50 dark:hover:bg-card/50 transition-colors">
                                                     <div className="flex-1">
-                                                        <h4 className="text-sm font-black uppercase italic tracking-widest text-zinc-900 dark:text-white">
+                                                        <h4 className="text-sm font-black uppercase italic tracking-widest text-zinc-900 dark:text-foreground">
                                                             {item.product_name || "Unknown Product"}
                                                         </h4>
-                                                        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500">
+                                                        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[10px] font-bold tracking-[0.2em] uppercase text-text-secondary">
                                                             <span>Size: {item.size}</span>
                                                             <span>Color: {item.color}</span>
                                                             <span>Qty: {item.quantity}</span>
                                                         </div>
                                                     </div>
                                                     <div className="text-right flex flex-col justify-center">
-                                                        <p className="text-sm font-black italic text-zinc-900 dark:text-white">
+                                                        <p className="text-sm font-black italic text-zinc-900 dark:text-foreground">
                                                             ₹{item.price.toLocaleString()}
                                                         </p>
-                                                        <p className="text-[10px] font-bold text-zinc-400 tracking-widest uppercase mt-0.5">
+                                                        <p className="text-[10px] font-bold text-text-secondary tracking-widest uppercase mt-0.5">
                                                             Sub: ₹{(item.price * item.quantity).toLocaleString()}
                                                         </p>
                                                     </div>
                                                 </li>
                                             ))}
                                         </ul>
-                                        <div className="bg-zinc-50 dark:bg-zinc-900/50 p-6 border-t border-zinc-200 dark:border-zinc-800">
-                                            <div className="flex justify-between text-sm text-zinc-600 dark:text-zinc-400 mb-2">
+                                        <div className="bg-zinc-50 dark:bg-card/50 p-6 border-t border-zinc-200 dark:border-border">
+                                            <div className="flex justify-between text-sm text-zinc-600 dark:text-text-secondary mb-2">
                                                 <span className="uppercase tracking-widest font-bold text-[10px]">Subtotal (Recorded)</span>
-                                                <span className="font-bold text-zinc-900 dark:text-white">₹{selectedOrder.subtotal?.toLocaleString() || selectedOrder.total_amount?.toLocaleString()}</span>
+                                                <span className="font-bold text-zinc-900 dark:text-foreground">₹{selectedOrder.subtotal?.toLocaleString() || selectedOrder.total_amount?.toLocaleString()}</span>
                                             </div>
-                                            <div className="flex justify-between text-sm text-zinc-600 dark:text-zinc-400 mb-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+                                            <div className="flex justify-between text-sm text-zinc-600 dark:text-text-secondary mb-4 border-b border-zinc-200 dark:border-border pb-4">
                                                 <span className="uppercase tracking-widest font-bold text-[10px]">Shipping</span>
-                                                <span className="font-bold text-zinc-900 dark:text-white">{selectedOrder.shipping === 0 ? 'Free' : `₹${selectedOrder.shipping?.toLocaleString() || 149}`}</span>
+                                                <span className="font-bold text-zinc-900 dark:text-foreground">{selectedOrder.shipping === 0 ? 'Free' : `₹${selectedOrder.shipping?.toLocaleString() || 149}`}</span>
                                             </div>
                                             <div className="flex justify-between items-center">
-                                                <span className="text-xs font-black uppercase tracking-[0.2em] text-zinc-900 dark:text-white">Grand Total</span>
+                                                <span className="text-xs font-black uppercase tracking-[0.2em] text-zinc-900 dark:text-foreground">Grand Total</span>
                                                 <span className="text-xl font-black text-primary italic">₹{selectedOrder.total_amount.toLocaleString()}</span>
                                             </div>
                                         </div>

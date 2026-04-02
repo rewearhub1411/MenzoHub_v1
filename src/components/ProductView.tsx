@@ -40,16 +40,16 @@ export default function ProductView({ product }: ProductViewProps) {
             {/* Product info */}
             <div className="mt-10 px-4 sm:px-0 lg:mt-0 space-y-8">
                 <div>
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 italic">
+                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-text-secondary italic">
                         {product.category}
                     </span>
-                    <h1 className="mt-2 text-5xl font-black tracking-tighter text-white uppercase italic leading-[0.9]">
+                    <h1 className="mt-2 text-5xl font-black tracking-tighter text-foreground uppercase italic leading-[0.9]">
                         {product.name}
                     </h1>
                 </div>
 
                 {/* Reviews (Visual Only) */}
-                <div className="flex items-center gap-4 py-4 border-y border-zinc-800">
+                <div className="flex items-center gap-4 py-4 border-y border-border">
                     <div className="flex items-center">
                         {[0, 1, 2, 3, 4].map((rating) => (
                             <svg key={rating} className="text-primary h-4 w-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
@@ -57,12 +57,12 @@ export default function ProductView({ product }: ProductViewProps) {
                             </svg>
                         ))}
                     </div>
-                    <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">5.0 / 124 Satisfied Customers</p>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-text-secondary italic">5.0 / 124 Satisfied Customers</p>
                 </div>
 
                 <div className="mt-6">
                     <h3 className="sr-only">Description</h3>
-                    <div className="text-sm font-bold leading-relaxed text-zinc-400">
+                    <div className="text-sm font-bold leading-relaxed text-text-secondary">
                         <p>{product.description}</p>
                     </div>
                 </div>
@@ -71,17 +71,17 @@ export default function ProductView({ product }: ProductViewProps) {
                 <ProductForm product={product} onColorChange={handleColorChange} />
 
                 {/* Additional details */}
-                <div className="mt-10 border-t border-zinc-800 pt-8 grid grid-cols-2 gap-8">
+                <div className="mt-10 border-t border-border pt-8 grid grid-cols-2 gap-8">
                     <div>
-                        <h3 className="text-[10px] font-black uppercase tracking-widest text-white italic">Shipping</h3>
-                        <p className="mt-2 text-[10px] font-bold text-zinc-400 uppercase leading-loose">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-foreground italic">Shipping</h3>
+                        <p className="mt-2 text-[10px] font-bold text-text-secondary uppercase leading-loose">
                             Free shipping over ₹999<br />
                             Delivery in 3-5 Working Days
                         </p>
                     </div>
                     <div>
-                        <h3 className="text-[10px] font-black uppercase tracking-widest text-white italic">Returns</h3>
-                        <p className="mt-2 text-[10px] font-bold text-zinc-400 uppercase leading-loose">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-foreground italic">Returns</h3>
+                        <p className="mt-2 text-[10px] font-bold text-text-secondary uppercase leading-loose">
                             Easy 30-Day Returns<br />
                             Secure Payments
                         </p>

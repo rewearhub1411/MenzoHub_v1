@@ -30,12 +30,12 @@ export default function PromoBanner() {
             <div className="flex flex-1 items-center justify-center gap-x-4">
                 <button
                     onClick={() => setCurrentIndex((prev) => (prev - 1 + messages.length) % messages.length)}
-                    className="text-white/60 hover:text-white transition-colors"
+                    className="text-foreground/60 hover:text-foreground transition-colors"
                 >
                     <ChevronLeftIcon className="h-5 w-5" />
                 </button>
 
-                <p className="text-xs sm:text-sm leading-6 text-white font-black tracking-[0.2em] text-center min-w-[280px]">
+                <p className="text-xs sm:text-sm leading-6 text-foreground font-black tracking-[0.2em] text-center min-w-[280px]">
                     <span className="inline-block animate-fade-in-out uppercase italic">
                         {messages[currentIndex]}
                     </span>
@@ -43,7 +43,7 @@ export default function PromoBanner() {
 
                 <button
                     onClick={() => setCurrentIndex((prev) => (prev + 1) % messages.length)}
-                    className="text-white/60 hover:text-white transition-colors"
+                    className="text-foreground/60 hover:text-foreground transition-colors"
                 >
                     <ChevronRightIcon className="h-5 w-5" />
                 </button>
@@ -56,7 +56,7 @@ export default function PromoBanner() {
                     className="-m-3 p-3 focus-visible:outline-offset-[-4px] hover:bg-black/10 rounded-full transition-colors"
                 >
                     <span className="sr-only">Dismiss</span>
-                    <XMarkIcon className="h-5 w-5 text-white" aria-hidden="true" />
+                    <XMarkIcon className="h-5 w-5 text-foreground" aria-hidden="true" />
                 </button>
             </div>
 

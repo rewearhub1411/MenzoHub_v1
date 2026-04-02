@@ -44,7 +44,7 @@ export default function DebugSyncPage() {
                         <button
                             onClick={checkSync}
                             disabled={isChecking}
-                            className="px-4 py-2 bg-zinc-900 text-white rounded disabled:opacity-50"
+                            className="px-4 py-2 bg-card text-foreground rounded disabled:opacity-50"
                         >
                             {isChecking ? "Checking..." : "Refresh"}
                         </button>

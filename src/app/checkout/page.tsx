@@ -132,9 +132,9 @@ export default function CheckoutPage() {
 
     if (items.length === 0) {
         return (
-            <div className="bg-black min-h-screen flex flex-col items-center justify-center p-4">
-                <h1 className="text-3xl font-black italic uppercase tracking-tighter text-white mb-4">Your cart is empty</h1>
-                <p className="text-zinc-400 font-bold tracking-[0.2em] uppercase text-[10px] mb-8">Looks like you haven't added anything to your cart yet.</p>
+            <div className="bg-background min-h-screen flex flex-col items-center justify-center p-4">
+                <h1 className="text-3xl font-black italic uppercase tracking-tighter text-foreground mb-4">Your cart is empty</h1>
+                <p className="text-text-secondary font-bold tracking-[0.2em] uppercase text-[10px] mb-8">Looks like you haven't added anything to your cart yet.</p>
                 <Link
                     href="/"
                     className="rounded-xl bg-primary px-8 py-4 text-[11px] font-black uppercase tracking-[0.2em] text-white hover:bg-red-700 transition-colors italic"
@@ -146,7 +146,7 @@ export default function CheckoutPage() {
     }
 
     return (
-        <div className="bg-black min-h-screen">
+        <div className="bg-background min-h-screen">
             <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
             <div className="mx-auto max-w-2xl px-4 pt-16 pb-24 sm:px-6 lg:max-w-7xl lg:px-8">
                 <h2 className="sr-only">Checkout</h2>
@@ -154,10 +154,10 @@ export default function CheckoutPage() {
                 <form onSubmit={handleSubmit} className="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
                     <div>
                         <div>
-                            <h2 className="text-lg font-black italic tracking-widest uppercase text-white">Contact information</h2>
+                            <h2 className="text-lg font-black italic tracking-widest uppercase text-foreground">Contact information</h2>
 
                             <div className="mt-4">
-                                <label htmlFor="email-address" className="block text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                                <label htmlFor="email-address" className="block text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                                     Email address
                                 </label>
                                 <div className="mt-1">
@@ -167,18 +167,18 @@ export default function CheckoutPage() {
                                         name="email-address"
                                         autoComplete="email"
                                         required
-                                        className="block w-full rounded-md border-zinc-800 shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-zinc-900 text-white"
+                                        className="block w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-card text-foreground"
                                     />
                                 </div>
                             </div>
                         </div>
 
-                        <div className="mt-10 border-t border-zinc-200 dark:border-zinc-800 pt-10">
-                            <h2 className="text-lg font-medium text-zinc-900 dark:text-white">Shipping information</h2>
+                        <div className="mt-10 border-t border-zinc-200 dark:border-border pt-10">
+                            <h2 className="text-lg font-medium text-zinc-900 dark:text-foreground">Shipping information</h2>
 
                             <div className="mt-4 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4">
                                 <div className="sm:col-span-2">
-                                    <label htmlFor="full-name" className="block text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                                    <label htmlFor="full-name" className="block text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                                         Full name
                                     </label>
                                     <div className="mt-1">
@@ -188,13 +188,13 @@ export default function CheckoutPage() {
                                             name="full-name"
                                             autoComplete="name"
                                             required
-                                            className="block w-full rounded-md border-zinc-800 shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-zinc-900 text-white"
+                                            className="block w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-card text-foreground"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="sm:col-span-2">
-                                    <label htmlFor="address" className="block text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                                    <label htmlFor="address" className="block text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                                         Address
                                     </label>
                                     <div className="mt-1">
@@ -204,13 +204,13 @@ export default function CheckoutPage() {
                                             name="address"
                                             autoComplete="street-address"
                                             required
-                                            className="block w-full rounded-md border-zinc-800 shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-zinc-900 text-white"
+                                            className="block w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-card text-foreground"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label htmlFor="city" className="block text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                                    <label htmlFor="city" className="block text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                                         City
                                     </label>
                                     <div className="mt-1">
@@ -220,13 +220,13 @@ export default function CheckoutPage() {
                                             name="city"
                                             autoComplete="address-level2"
                                             required
-                                            className="block w-full rounded-md border-zinc-800 shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-zinc-900 text-white"
+                                            className="block w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-card text-foreground"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label htmlFor="state" className="block text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                                    <label htmlFor="state" className="block text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                                         State / Province
                                     </label>
                                     <div className="mt-1">
@@ -236,13 +236,13 @@ export default function CheckoutPage() {
                                             name="state"
                                             autoComplete="address-level1"
                                             required
-                                            className="block w-full rounded-md border-zinc-800 shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-zinc-900 text-white"
+                                            className="block w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-card text-foreground"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label htmlFor="postal-code" className="block text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                                    <label htmlFor="postal-code" className="block text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                                         PIN code
                                     </label>
                                     <div className="mt-1">
@@ -252,13 +252,13 @@ export default function CheckoutPage() {
                                             name="postal-code"
                                             autoComplete="postal-code"
                                             required
-                                            className="block w-full rounded-md border-zinc-800 shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-zinc-900 text-white"
+                                            className="block w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-card text-foreground"
                                         />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label htmlFor="phone" className="block text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                                    <label htmlFor="phone" className="block text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                                         Phone
                                     </label>
                                     <div className="mt-1">
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
                                             name="phone"
                                             autoComplete="tel"
                                             required
-                                            className="block w-full rounded-md border-zinc-800 shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-zinc-900 text-white"
+                                            className="block w-full rounded-md border-border shadow-sm focus:border-primary focus:ring-primary sm:text-xs py-3 px-4 border bg-card text-foreground"
                                         />
                                     </div>
                                 </div>
@@ -276,42 +276,42 @@ export default function CheckoutPage() {
                         </div>
 
                         {/* Payment Information Options */}
-                        <div className="mt-10 border-t border-zinc-800 pt-10">
-                            <h2 className="text-lg font-black italic tracking-widest uppercase text-white mb-4">Payment Method</h2>
+                        <div className="mt-10 border-t border-border pt-10">
+                            <h2 className="text-lg font-black italic tracking-widest uppercase text-foreground mb-4">Payment Method</h2>
                             <div className="space-y-4">
-                                <label className="flex items-center p-4 border border-zinc-800 rounded-lg cursor-pointer hover:bg-zinc-900 transition-colors">
+                                <label className="flex items-center p-4 border border-border rounded-lg cursor-pointer hover:bg-card transition-colors">
                                     <input
                                         type="radio"
                                         name="paymentMethod"
                                         value="online"
                                         checked={paymentMethod === 'online'}
                                         onChange={() => setPaymentMethod('online')}
-                                        className="h-4 w-4 text-primary focus:ring-primary border-zinc-800 bg-black"
+                                        className="h-4 w-4 text-primary focus:ring-primary border-border bg-background"
                                     />
                                     <div className="ml-3 flex flex-col">
-                                        <span className="text-[11px] font-black uppercase tracking-widest text-white italic">
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-foreground italic">
                                             Online Payment (Razorpay)
                                         </span>
-                                        <span className="text-[10px] font-bold tracking-[0.1em] text-zinc-500 uppercase mt-1">
+                                        <span className="text-[10px] font-bold tracking-[0.1em] text-text-secondary uppercase mt-1">
                                             Pay securely via UPI, Cards, or NetBanking.
                                         </span>
                                     </div>
                                 </label>
 
-                                <label className="flex items-center p-4 border border-zinc-800 rounded-lg cursor-pointer hover:bg-zinc-900 transition-colors">
+                                <label className="flex items-center p-4 border border-border rounded-lg cursor-pointer hover:bg-card transition-colors">
                                     <input
                                         type="radio"
                                         name="paymentMethod"
                                         value="cod"
                                         checked={paymentMethod === 'cod'}
                                         onChange={() => setPaymentMethod('cod')}
-                                        className="h-4 w-4 text-primary focus:ring-primary border-zinc-800 bg-black"
+                                        className="h-4 w-4 text-primary focus:ring-primary border-border bg-background"
                                     />
                                     <div className="ml-3 flex flex-col">
-                                        <span className="text-[11px] font-black uppercase tracking-widest text-white italic">
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-foreground italic">
                                             Cash on Delivery (COD)
                                         </span>
-                                        <span className="text-[10px] font-bold tracking-[0.1em] text-zinc-500 uppercase mt-1">
+                                        <span className="text-[10px] font-bold tracking-[0.1em] text-text-secondary uppercase mt-1">
                                             Pay in cash when your order arrives.
                                         </span>
                                     </div>
@@ -322,9 +322,9 @@ export default function CheckoutPage() {
 
                     {/* Order summary */}
                     <div className="mt-10 lg:mt-0">
-                        <h2 className="text-lg font-black italic tracking-widest uppercase text-white">Order summary</h2>
+                        <h2 className="text-lg font-black italic tracking-widest uppercase text-foreground">Order summary</h2>
 
-                        <div className="mt-4 rounded-lg border border-zinc-800 bg-black shadow-sm">
+                        <div className="mt-4 rounded-lg border border-border bg-background shadow-sm">
                             <h3 className="sr-only">Items in your cart</h3>
                             <ul role="list" className="divide-y divide-zinc-800">
                                 {items.map((item) => (
@@ -343,18 +343,18 @@ export default function CheckoutPage() {
                                             <div className="flex">
                                                 <div className="min-w-0 flex-1">
                                                     <h4 className="text-sm">
-                                                        <a href={`/product/${item.productId}`} className="font-black text-white hover:text-primary transition-colors text-xs uppercase tracking-widest italic">
+                                                        <a href={`/product/${item.productId}`} className="font-black text-foreground hover:text-primary transition-colors text-xs uppercase tracking-widest italic">
                                                             {item.name}
                                                         </a>
                                                     </h4>
-                                                    <p className="mt-1 text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500">
+                                                    <p className="mt-1 text-[10px] font-bold tracking-[0.2em] uppercase text-text-secondary">
                                                         {item.color} <span className="mx-2">&middot;</span> Size: {item.size}
                                                     </p>
-                                                    <p className="mt-1 text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-500">
+                                                    <p className="mt-1 text-[10px] font-bold tracking-[0.2em] uppercase text-text-secondary">
                                                         Qty: {item.quantity}
                                                     </p>
                                                 </div>
-                                                <div className="ml-4 flow-root flex-shrink-0 text-[10px] font-black text-white">
+                                                <div className="ml-4 flow-root flex-shrink-0 text-[10px] font-black text-foreground">
                                                     {item.price}
                                                 </div>
                                             </div>
@@ -363,28 +363,28 @@ export default function CheckoutPage() {
                                 ))}
                             </ul>
 
-                            <dl className="space-y-6 border-t border-zinc-800 px-4 py-6 sm:px-6">
+                            <dl className="space-y-6 border-t border-border px-4 py-6 sm:px-6">
                                 <div className="flex items-center justify-between">
-                                    <dt className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic">Subtotal</dt>
-                                    <dd className="text-[11px] font-black text-white">
+                                    <dt className="text-[10px] font-black uppercase tracking-widest text-text-secondary italic">Subtotal</dt>
+                                    <dd className="text-[11px] font-black text-foreground">
                                         ₹{subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                                     </dd>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <dt className="text-[10px] font-black uppercase tracking-widest text-zinc-500 italic">Shipping</dt>
-                                    <dd className="text-[11px] font-black text-white">
+                                    <dt className="text-[10px] font-black uppercase tracking-widest text-text-secondary italic">Shipping</dt>
+                                    <dd className="text-[11px] font-black text-foreground">
                                         {shipping === 0 ? 'Free' : `₹${shipping.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`}
                                     </dd>
                                 </div>
-                                <div className="flex items-center justify-between border-t border-zinc-800 pt-6">
-                                    <dt className="text-lg font-black italic uppercase tracking-tighter text-white">Total</dt>
-                                    <dd className="text-lg font-black italic uppercase tracking-tighter text-white">
+                                <div className="flex items-center justify-between border-t border-border pt-6">
+                                    <dt className="text-lg font-black italic uppercase tracking-tighter text-foreground">Total</dt>
+                                    <dd className="text-lg font-black italic uppercase tracking-tighter text-foreground">
                                         ₹{orderTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                                     </dd>
                                 </div>
                             </dl>
 
-                            <div className="border-t border-zinc-800 px-4 py-6 sm:px-6 space-y-4">
+                            <div className="border-t border-border px-4 py-6 sm:px-6 space-y-4">
                                 {submitError && (
                                     <div className="rounded-md bg-red-50 p-4 dark:bg-red-900/50">
                                         <div className="flex">
@@ -403,7 +403,7 @@ export default function CheckoutPage() {
                                     className="w-full rounded-xl border border-transparent bg-primary px-4 py-4 text-[11px] font-black uppercase tracking-[0.2em] text-white shadow-sm hover:bg-red-700 disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-zinc-900 transition-all flex justify-center items-center italic"
                                 >
                                     {isSubmitting ? (
-                                        <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white dark:text-zinc-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-foreground dark:text-zinc-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                         </svg>

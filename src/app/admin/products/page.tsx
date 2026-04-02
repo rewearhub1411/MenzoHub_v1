@@ -144,10 +144,10 @@ export default function AdminProducts() {
             <div className="space-y-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <h1 className="text-4xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase italic">
+                        <h1 className="text-4xl font-black tracking-tighter text-zinc-900 dark:text-foreground uppercase italic">
                             Inventory
                         </h1>
-                        <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest mt-2">
+                        <p className="text-sm font-bold text-text-secondary uppercase tracking-widest mt-2">
                             Manage your product catalog
                         </p>
                     </div>
@@ -162,14 +162,14 @@ export default function AdminProducts() {
                         <button
                             onClick={() => csvInputRef.current?.click()}
                             disabled={isImporting}
-                            className="flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:border-zinc-900 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-white transition-all shadow-sm italic disabled:opacity-50"
+                            className="flex items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-[10px] font-black uppercase tracking-widest text-text-secondary hover:border-zinc-900 hover:text-zinc-900 dark:border-border dark:bg-card dark:hover:border-white transition-all shadow-sm italic disabled:opacity-50"
                         >
                             <ArrowUpOnSquareIcon className="h-4 w-4" />
                             {isImporting ? "Importing..." : "Bulk Import (CSV)"}
                         </button>
                         <button
                             onClick={() => { setEditingProduct(null); setIsModalOpen(true); }}
-                            className="flex items-center justify-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-[10px] font-black uppercase tracking-widest text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 transition-all shadow-lg italic"
+                            className="flex items-center justify-center gap-2 rounded-full bg-card px-6 py-3 text-[10px] font-black uppercase tracking-widest text-foreground hover:bg-card dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 transition-all shadow-lg italic"
                         >
                             <PlusIcon className="h-4 w-4" />
                             Add New Product
@@ -180,27 +180,27 @@ export default function AdminProducts() {
                 {/* Filters & Search */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                     <div className="relative flex-1">
-                        <MagnifyingGlassIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
+                        <MagnifyingGlassIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-secondary" />
                         <input
                             type="text"
                             placeholder="Search products..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full rounded-2xl border-zinc-200 py-3 pl-12 pr-4 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:focus:ring-white transition-all outline-none"
+                            className="w-full rounded-2xl border-zinc-200 py-3 pl-12 pr-4 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-card dark:text-foreground dark:focus:ring-foreground transition-all outline-none"
                         />
                     </div>
-                    <button className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-6 py-3 text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:border-zinc-900 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-white dark:hover:text-white transition-all">
+                    <button className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-6 py-3 text-[10px] font-black uppercase tracking-widest text-text-secondary hover:border-zinc-900 hover:text-zinc-900 dark:border-border dark:bg-card dark:hover:border-white dark:hover:text-foreground transition-all">
                         <FunnelIcon className="h-4 w-4" />
                         Filters
                     </button>
                 </div>
 
                 {/* Products Table */}
-                <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
+                <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-border dark:bg-card overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm border-separate border-spacing-y-2">
                             <thead>
-                                <tr className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.2em]">
+                                <tr className="text-[10px] font-black text-text-secondary uppercase tracking-[0.2em]">
                                     <th className="px-6 pb-2">Product</th>
                                     <th className="px-6 pb-2">Category</th>
                                     <th className="px-6 pb-2">Price</th>
@@ -217,10 +217,10 @@ export default function AdminProducts() {
                                     ))
                                 ) : filteredProducts.length > 0 ? (
                                     filteredProducts.map((product) => (
-                                        <tr key={product.id} className="group transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+                                        <tr key={product.id} className="group transition-all hover:bg-zinc-50 dark:hover:bg-card/50">
                                             <td className="px-6 py-4">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="h-12 w-12 rounded-xl bg-zinc-100 dark:bg-zinc-800 overflow-hidden relative border border-zinc-100 dark:border-zinc-800">
+                                                    <div className="h-12 w-12 rounded-xl bg-zinc-100 dark:bg-zinc-800 overflow-hidden relative border border-zinc-100 dark:border-border">
                                                         {product.image_url ? (
                                                             <Image
                                                                 src={product.image_url}
@@ -229,27 +229,27 @@ export default function AdminProducts() {
                                                                 className="object-cover"
                                                             />
                                                         ) : (
-                                                            <div className="flex items-center justify-center h-full w-full text-zinc-300">
+                                                            <div className="flex items-center justify-center h-full w-full text-foreground/80">
                                                                 <PlusIcon className="h-6 w-6" />
                                                             </div>
                                                         )}
                                                     </div>
                                                     <div>
-                                                        <p className="font-bold text-zinc-900 dark:text-white uppercase tracking-tight truncate max-w-[200px]">
+                                                        <p className="font-bold text-zinc-900 dark:text-foreground uppercase tracking-tight truncate max-w-[200px]">
                                                             {product.name}
                                                         </p>
-                                                        <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+                                                        <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">
                                                             ID: {product.id.slice(0, 8)}
                                                         </p>
                                                     </div>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4">
-                                                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-full">
+                                                <span className="text-[10px] font-black uppercase tracking-widest text-text-secondary bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-full">
                                                     {product.category}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 font-black text-zinc-900 dark:text-white italic">
+                                            <td className="px-6 py-4 font-black text-zinc-900 dark:text-foreground italic">
                                                 ₹{product.price.toLocaleString()}
                                             </td>
                                             <td className="px-6 py-4">
@@ -260,20 +260,20 @@ export default function AdminProducts() {
                                                             style={{ width: `${Math.min(100, (product.stock_quantity / 50) * 100)}%` }}
                                                         />
                                                     </div>
-                                                    <span className="text-xs font-bold text-zinc-900 dark:text-white">{product.stock_quantity}</span>
+                                                    <span className="text-xs font-bold text-zinc-900 dark:text-foreground">{product.stock_quantity}</span>
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4 text-right">
                                                 <div className="flex justify-end gap-2">
                                                     <button
                                                         onClick={() => { setEditingProduct(product); setIsModalOpen(true); }}
-                                                        className="p-2 rounded-xl text-zinc-400 hover:text-zinc-900 hover:bg-white dark:hover:text-white dark:hover:bg-zinc-800 transition-all border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700"
+                                                        className="p-2 rounded-xl text-text-secondary hover:text-zinc-900 hover:bg-white dark:hover:text-foreground dark:hover:bg-card transition-all border border-transparent hover:border-zinc-200 dark:hover:border-border"
                                                     >
                                                         <PencilSquareIcon className="h-5 w-5" />
                                                     </button>
                                                     <button
                                                         onClick={() => handleDelete(product.id)}
-                                                        className="p-2 rounded-xl text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:text-red-400 dark:hover:bg-red-900/20 transition-all border border-transparent hover:border-red-100 dark:hover:border-red-900/30"
+                                                        className="p-2 rounded-xl text-text-secondary hover:text-red-500 hover:bg-red-50 dark:hover:text-red-400 dark:hover:bg-red-900/20 transition-all border border-transparent hover:border-red-100 dark:hover:border-red-900/30"
                                                     >
                                                         <TrashIcon className="h-5 w-5" />
                                                     </button>
@@ -283,7 +283,7 @@ export default function AdminProducts() {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={5} className="px-6 py-12 text-center text-zinc-400 font-bold uppercase tracking-widest italic">
+                                        <td colSpan={5} className="px-6 py-12 text-center text-text-secondary font-bold uppercase tracking-widest italic">
                                             No products found
                                         </td>
                                     </tr>

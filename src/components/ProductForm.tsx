@@ -66,7 +66,7 @@ export default function ProductForm({ product, onColorChange }: ProductFormProps
         <div className="mt-8">
             {/* Display Dynamic Price if it differs from base */}
             <div className="mb-6">
-                <p className="text-3xl font-black italic text-white tracking-tighter">
+                <p className="text-3xl font-black italic text-foreground tracking-tighter">
                     ₹{Number(displayPrice).toLocaleString()}
                 </p>
                 {selectedSize && currentSizeData && currentSizeData.stock <= 5 && currentSizeData.stock > 0 && (
@@ -79,7 +79,7 @@ export default function ProductForm({ product, onColorChange }: ProductFormProps
             {/* Colors */}
             {allColors.length > 0 && (
                 <div>
-                    <h3 className="text-[10px] font-black uppercase tracking-widest text-white italic">Color: <span className="text-zinc-400">{selectedColor}</span></h3>
+                    <h3 className="text-[10px] font-black uppercase tracking-widest text-foreground italic">Color: <span className="text-text-secondary">{selectedColor}</span></h3>
                     <div className="mt-4 flex flex-wrap gap-3">
                         {allColors.map((color) => (
                             <button
@@ -99,7 +99,7 @@ export default function ProductForm({ product, onColorChange }: ProductFormProps
                                     />
                                 )}
                                 {/* Tooltip */}
-                                <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-zinc-900 text-[8px] font-black uppercase px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-zinc-800">
+                                <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-card text-[8px] font-black uppercase px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-border">
                                     {color.name}
                                 </span>
                             </button>
@@ -111,11 +111,11 @@ export default function ProductForm({ product, onColorChange }: ProductFormProps
             {/* Sizes */}
             <div className="mt-8">
                 <div className="flex items-center justify-between">
-                    <h3 className="text-[10px] font-black uppercase tracking-widest text-white italic">Size</h3>
+                    <h3 className="text-[10px] font-black uppercase tracking-widest text-foreground italic">Size</h3>
                     <button
                         type="button"
                         onClick={() => setIsSizeGuideOpen(true)}
-                        className="text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white border-b border-transparent hover:border-white transition-all italic"
+                        className="text-[10px] font-black uppercase tracking-widest text-text-secondary hover:text-foreground border-b border-transparent hover:border-white transition-all italic"
                     >
                         Size guide
                     </button>
@@ -131,7 +131,7 @@ export default function ProductForm({ product, onColorChange }: ProductFormProps
                                 onClick={() => setSelectedSize(size.name)}
                                 className={`flex flex-col items-center justify-center rounded-2xl border py-3 text-[11px] font-black uppercase tracking-widest transition-all ${selectedSize === size.name
                                     ? 'border-primary bg-primary text-white italic shadow-lg -translate-y-0.5'
-                                    : 'border-zinc-800 bg-black text-zinc-400 hover:border-zinc-600'
+                                    : 'border-border bg-background text-text-secondary hover:border-zinc-600'
                                     } ${isOutOfStock ? 'opacity-20 cursor-not-allowed border-zinc-900 grayscale' : ''}`}
                             >
                                 <span>{size.name}</span>
@@ -156,7 +156,7 @@ export default function ProductForm({ product, onColorChange }: ProductFormProps
                 <button
                     type="button"
                     onClick={() => toggleWishlist(product.id as any)}
-                    className="flex items-center justify-center rounded-2xl border border-zinc-800 bg-black px-5 text-zinc-400 hover:text-primary hover:border-primary transition-all active:scale-90"
+                    className="flex items-center justify-center rounded-2xl border border-border bg-background px-5 text-text-secondary hover:text-primary hover:border-primary transition-all active:scale-90"
                 >
                     {isWishlisted ? (
                         <HeartIconSolid className="h-6 w-6 text-primary" />

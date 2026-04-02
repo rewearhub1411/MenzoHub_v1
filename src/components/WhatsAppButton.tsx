@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
   return (
     <button
       onClick={handleWhatsAppClick}
-      className="fixed bottom-8 right-8 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition-all hover:scale-110 active:scale-90 hover:shadow-[#25D366]/40 group"
+      className="fixed bottom-8 right-8 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-foreground shadow-2xl transition-all hover:scale-110 active:scale-90 hover:shadow-[#25D366]/40 group"
       aria-label="Chat on WhatsApp"
     >
       <svg

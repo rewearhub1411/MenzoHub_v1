@@ -8,7 +8,7 @@ const categories = [
     name: "T-Shirts",
     href: "/products?category=t-shirts",
     image: "/images/category-tshirts.png",
-    gridSpan: "col-span-1 row-span-1 sm:col-span-2 sm:row-span-2",
+    gridSpan: "col-span-2 row-span-1 sm:col-span-2 sm:row-span-2",
   },
   {
     name: "Shirts",
@@ -23,9 +23,9 @@ const categories = [
     gridSpan: "col-span-1 row-span-1",
   },
   {
-    name: "Hoodies",
-    href: "/products?category=hoodies",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1000&auto=format&fit=crop",
+    name: "Formals",
+    href: "/products?category=formals",
+    image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1000&auto=format&fit=crop",
     gridSpan: "col-span-1 row-span-1",
   },
   {
@@ -55,7 +55,7 @@ export default function Categories() {
             <Link
               key={category.name}
               href={category.href}
-              className={`group relative overflow-hidden rounded-2xl bg-card transition-transform duration-500 hover:scale-[1.02] ${category.gridSpan}`}
+              className={`group relative overflow-hidden rounded-2xl bg-card transition-transform duration-500 hover:scale-[1.02] ${category.gridSpan} min-h-[200px] sm:min-h-0`}
             >
               <Image
                 src={category.image}

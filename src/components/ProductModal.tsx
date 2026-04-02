@@ -124,77 +124,77 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-            <div className="bg-white dark:bg-zinc-900 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl border border-zinc-200 dark:border-zinc-800 animate-in fade-in zoom-in duration-200">
-                <div className="flex items-center justify-between p-6 border-b border-zinc-100 dark:border-zinc-800">
-                    <h2 className="text-xl font-black italic uppercase text-zinc-900 dark:text-white">
+            <div className="bg-white dark:bg-card rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl border border-zinc-200 dark:border-border animate-in fade-in zoom-in duration-200">
+                <div className="flex items-center justify-between p-6 border-b border-zinc-100 dark:border-border">
+                    <h2 className="text-xl font-black italic uppercase text-zinc-900 dark:text-foreground">
                         {product ? "Edit Advanced Product" : "New Advanced Product"}
                     </h2>
-                    <button onClick={onClose} className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
-                        <XMarkIcon className="h-6 w-6 text-zinc-400" />
+                    <button onClick={onClose} className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-card transition-all">
+                        <XMarkIcon className="h-6 w-6 text-text-secondary" />
                     </button>
                 </div>
 
                 <form onSubmit={(e) => { e.preventDefault(); onSave(formData); }} className="p-8 space-y-8 max-h-[80vh] overflow-y-auto custom-scrollbar">
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                         <div className="col-span-2">
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Product Name</label>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Product Name</label>
                             <input
                                 type="text"
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white outline-none"
+                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-background dark:text-foreground outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Category</label>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Category</label>
                             <input
                                 type="text"
                                 required
                                 value={formData.category}
                                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white outline-none"
+                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-background dark:text-foreground outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Base Price (₹)</label>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Base Price (₹)</label>
                             <input
                                 type="number"
                                 required
                                 value={formData.price}
                                 onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) })}
-                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold italic focus:ring-2 focus:ring-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white outline-none"
+                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold italic focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-background dark:text-foreground outline-none"
                             />
                         </div>
 
                         <div className="col-span-2">
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Description</label>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Description</label>
                             <textarea
                                 rows={2}
                                 value={formData.description}
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-xs font-bold dark:border-zinc-800 dark:bg-zinc-950 dark:text-white outline-none"
+                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-xs font-bold dark:border-border dark:bg-background dark:text-foreground outline-none"
                             />
                         </div>
 
                         {/* Sizes with Individual Pricing */}
-                        <div className="col-span-2 space-y-4 py-4 border-y border-zinc-100 dark:border-zinc-800">
+                        <div className="col-span-2 space-y-4 py-4 border-y border-zinc-100 dark:border-border">
                             <div className="flex items-center justify-between">
-                                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Size Inventory & Pricing</label>
+                                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Size Inventory & Pricing</label>
                                 <div className="flex rounded-lg bg-zinc-100 dark:bg-zinc-800 p-1">
                                     <button
                                         type="button"
                                         onClick={() => setSizeType('alpha')}
-                                        className={`px-3 py-1 text-[8px] font-black uppercase tracking-widest rounded-md transition-all ${sizeType === 'alpha' ? 'bg-white dark:bg-zinc-700 shadow-sm' : 'text-zinc-500'}`}
+                                        className={`px-3 py-1 text-[8px] font-black uppercase tracking-widest rounded-md transition-all ${sizeType === 'alpha' ? 'bg-white dark:bg-zinc-700 shadow-sm' : 'text-text-secondary'}`}
                                     >
                                         Alpha (S-XXL)
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setSizeType('numeric')}
-                                        className={`px-3 py-1 text-[8px] font-black uppercase tracking-widest rounded-md transition-all ${sizeType === 'numeric' ? 'bg-white dark:bg-zinc-700 shadow-sm' : 'text-zinc-500'}`}
+                                        className={`px-3 py-1 text-[8px] font-black uppercase tracking-widest rounded-md transition-all ${sizeType === 'numeric' ? 'bg-white dark:bg-zinc-700 shadow-sm' : 'text-text-secondary'}`}
                                     >
                                         Numeric (28-40)
                                     </button>
@@ -208,8 +208,8 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                                         type="button"
                                         onClick={() => handleSizeToggle(size)}
                                         className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase transition-all border ${formData.sizes.find(s => s.name === size)
-                                            ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-black dark:border-white'
-                                            : 'text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:border-zinc-400'
+                                            ? 'bg-card text-foreground border-zinc-900 dark:bg-white dark:text-black dark:border-white'
+                                            : 'text-text-secondary border-zinc-200 dark:border-border hover:border-zinc-400'
                                             }`}
                                     >
                                         {size}
@@ -220,29 +220,29 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                             {formData.sizes.length > 0 && (
                                 <div className="mt-4 space-y-3">
                                     {formData.sizes.map(size => (
-                                        <div key={size.name} className="flex items-center gap-4 bg-zinc-50 dark:bg-zinc-950 p-3 rounded-xl border border-zinc-100 dark:border-zinc-800">
-                                            <span className="w-8 text-[10px] font-black uppercase text-zinc-500">{size.name}</span>
+                                        <div key={size.name} className="flex items-center gap-4 bg-zinc-50 dark:bg-background p-3 rounded-xl border border-zinc-100 dark:border-border">
+                                            <span className="w-8 text-[10px] font-black uppercase text-text-secondary">{size.name}</span>
                                             <div className="flex-1 grid grid-cols-2 gap-4">
                                                 <div>
-                                                    <label className="text-[8px] font-black text-zinc-400 uppercase">Price (₹)</label>
+                                                    <label className="text-[8px] font-black text-text-secondary uppercase">Price (₹)</label>
                                                     <input
                                                         type="number"
                                                         value={size.price}
                                                         onChange={(e) => updateSizeData(size.name, 'price', parseFloat(e.target.value))}
-                                                        className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-1 text-[10px] font-bold outline-none focus:border-zinc-900 dark:focus:border-white"
+                                                        className="w-full bg-transparent border-b border-zinc-200 dark:border-border py-1 text-[10px] font-bold outline-none focus:border-zinc-900 dark:focus:border-white"
                                                     />
                                                 </div>
                                                 <div>
-                                                    <label className="text-[8px] font-black text-zinc-400 uppercase">Stock Qty</label>
+                                                    <label className="text-[8px] font-black text-text-secondary uppercase">Stock Qty</label>
                                                     <input
                                                         type="number"
                                                         value={size.stock}
                                                         onChange={(e) => updateSizeData(size.name, 'stock', parseInt(e.target.value))}
-                                                        className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-1 text-[10px] font-bold outline-none focus:border-zinc-900 dark:focus:border-white"
+                                                        className="w-full bg-transparent border-b border-zinc-200 dark:border-border py-1 text-[10px] font-bold outline-none focus:border-zinc-900 dark:focus:border-white"
                                                     />
                                                 </div>
                                             </div>
-                                            <button type="button" onClick={() => handleSizeToggle(size.name)} className="text-zinc-300 hover:text-red-500">
+                                            <button type="button" onClick={() => handleSizeToggle(size.name)} className="text-foreground/80 hover:text-red-500">
                                                 <XMarkIcon className="h-4 w-4" />
                                             </button>
                                         </div>
@@ -253,7 +253,7 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
 
                         {/* Colors with Image Mapping */}
                         <div className="col-span-2 space-y-6">
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Color Variants & Image Sets</label>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Color Variants & Image Sets</label>
 
                             <div className="flex items-center gap-2">
                                 <input
@@ -262,12 +262,12 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                                     value={newColorName}
                                     onChange={(e) => setNewColorName(e.target.value)}
                                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddColor())}
-                                    className="flex-1 rounded-xl border border-zinc-200 bg-transparent p-3 text-xs font-bold dark:border-zinc-800 outline-none"
+                                    className="flex-1 rounded-xl border border-zinc-200 bg-transparent p-3 text-xs font-bold dark:border-border outline-none"
                                 />
                                 <button
                                     type="button"
                                     onClick={handleAddColor}
-                                    className="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-3 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-900 hover:text-white transition-all"
+                                    className="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-3 text-zinc-600 dark:text-foreground/80 hover:bg-card hover:text-foreground transition-all"
                                 >
                                     <PlusIcon className="h-5 w-5" />
                                 </button>
@@ -275,13 +275,13 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
 
                             <div className="space-y-6">
                                 {formData.colors.map((color, colorIdx) => (
-                                    <div key={color.name} className="space-y-3 p-4 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/50 relative group">
+                                    <div key={color.name} className="space-y-3 p-4 rounded-2xl border border-zinc-100 dark:border-border bg-zinc-50 dark:bg-zinc-950/50 relative group">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] font-black uppercase tracking-widest text-zinc-900 dark:text-white italic">{color.name}</span>
+                                            <span className="text-[10px] font-black uppercase tracking-widest text-zinc-900 dark:text-foreground italic">{color.name}</span>
                                             <button
                                                 type="button"
                                                 onClick={() => setFormData({ ...formData, colors: formData.colors.filter(c => c.name !== color.name) })}
-                                                className="text-zinc-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                                                className="text-foreground/80 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
                                             >
                                                 <TrashIcon className="h-4 w-4" />
                                             </button>
@@ -289,7 +289,7 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
 
                                         <div className="flex flex-wrap gap-2">
                                             {color.images.map((img, imgIdx) => (
-                                                <div key={imgIdx} className="h-16 w-16 rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 relative group/img">
+                                                <div key={imgIdx} className="h-16 w-16 rounded-lg overflow-hidden border border-zinc-200 dark:border-border relative group/img">
                                                     <img src={img} className="h-full w-full object-cover" alt={`${color.name} variant`} />
                                                     <button
                                                         type="button"
@@ -298,7 +298,7 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                                                             newCols[colorIdx].images.splice(imgIdx, 1);
                                                             setFormData({ ...formData, colors: newCols });
                                                         }}
-                                                        className="absolute inset-0 bg-black/40 text-white flex items-center justify-center opacity-0 group-hover/img:opacity-100"
+                                                        className="absolute inset-0 bg-black/40 text-foreground flex items-center justify-center opacity-0 group-hover/img:opacity-100"
                                                     >
                                                         <XMarkIcon className="h-4 w-4" />
                                                     </button>
@@ -307,7 +307,7 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                                             <button
                                                 type="button"
                                                 onClick={() => handleUploadForColor(color.name)}
-                                                className="h-16 w-16 rounded-lg border-2 border-dashed border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-300 hover:border-zinc-400 hover:text-zinc-400"
+                                                className="h-16 w-16 rounded-lg border-2 border-dashed border-zinc-200 dark:border-border flex items-center justify-center text-foreground/80 hover:border-zinc-400 hover:text-text-secondary"
                                             >
                                                 <PlusIcon className="h-5 w-5" />
                                             </button>
@@ -318,22 +318,22 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                         </div>
 
                         {/* Global Media Gallery */}
-                        <div className="col-span-2 space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">Global Primary Image (Base)</label>
+                        <div className="col-span-2 space-y-4 pt-4 border-t border-zinc-100 dark:border-border">
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Global Primary Image (Base)</label>
 
                             <div className="flex items-center gap-4">
-                                <div className="h-32 w-32 rounded-2xl border-2 border-dashed border-zinc-200 dark:border-zinc-800 flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 overflow-hidden relative group">
+                                <div className="h-32 w-32 rounded-2xl border-2 border-dashed border-zinc-200 dark:border-border flex items-center justify-center bg-zinc-50 dark:bg-background overflow-hidden relative group">
                                     {formData.image_url ? (
                                         <>
                                             <img src={formData.image_url} alt="Primary" className="h-full w-full object-cover" />
                                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <button type="button" onClick={() => fileInputRef.current?.click()} className="text-white">
+                                                <button type="button" onClick={() => fileInputRef.current?.click()} className="text-foreground">
                                                     <ArrowPathIcon className="h-6 w-6" />
                                                 </button>
                                             </div>
                                         </>
                                     ) : (
-                                        <button type="button" onClick={() => fileInputRef.current?.click()} className="flex flex-col items-center gap-2 text-zinc-300">
+                                        <button type="button" onClick={() => fileInputRef.current?.click()} className="flex flex-col items-center gap-2 text-foreground/80">
                                             <PhotoIcon className="h-8 w-8" />
                                             <span className="text-[8px] font-black uppercase tracking-widest">Select Main Image</span>
                                         </button>
@@ -345,7 +345,7 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                                     )}
                                 </div>
                                 <div className="flex-1 space-y-2">
-                                    <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest leading-loose">
+                                    <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest leading-loose">
                                         This is the first image customers see in listings.<br />
                                         PNG, JPG, or WEBP (Max 5MB).
                                     </p>
@@ -354,7 +354,7 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                                         value={formData.image_url}
                                         onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
                                         placeholder="Or paste image URL here..."
-                                        className="w-full bg-transparent border-b border-zinc-200 dark:border-zinc-800 py-2 text-[10px] font-bold italic outline-none"
+                                        className="w-full bg-transparent border-b border-zinc-200 dark:border-border py-2 text-[10px] font-bold italic outline-none"
                                     />
                                 </div>
                             </div>
@@ -365,13 +365,13 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                         <button
                             type="button"
                             onClick={onClose}
-                            className="rounded-full px-8 py-4 text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all shadow-sm italic underline decoration-zinc-200 underline-offset-4"
+                            className="rounded-full px-8 py-4 text-[10px] font-black uppercase tracking-widest text-text-secondary hover:text-zinc-900 dark:hover:text-foreground transition-all shadow-sm italic underline decoration-zinc-200 underline-offset-4"
                         >
                             Discard
                         </button>
                         <button
                             type="submit"
-                            className="rounded-full bg-zinc-900 px-10 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 transition-all shadow-xl italic"
+                            className="rounded-full bg-card px-10 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-foreground hover:bg-card dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 transition-all shadow-xl italic"
                         >
                             {product ? "Update Product" : "Save Product"}
                         </button>

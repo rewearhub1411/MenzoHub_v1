@@ -14,13 +14,13 @@ export default function OffersBanner() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div className="space-y-4">
-            <span className="inline-block px-4 py-1 rounded-full bg-accent text-white text-[10px] font-black uppercase tracking-[0.3em]">
+            <span className="inline-block px-4 py-1 rounded-full bg-accent text-foreground text-[10px] font-black uppercase tracking-[0.3em]">
               Limited Time Offer
             </span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground uppercase tracking-tight">
               Season Finale: <span className="text-accent underline decoration-accent underline-offset-8">UP TO 50% OFF</span>
             </h2>
-            <p className="text-lg text-white/80 max-w-xl">
+            <p className="text-lg text-foreground/80 max-w-xl">
               Grab the most exclusive pieces from our Royal Collection at unbeatable prices. Style meets power in every thread.
             </p>
           </div>

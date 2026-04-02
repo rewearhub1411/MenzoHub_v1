@@ -43,29 +43,29 @@ export default function NewsletterPopup() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-zinc-900/60 backdrop-blur-sm transition-opacity duration-500 ease-in-out"
+                className="absolute inset-0 bg-card/60 backdrop-blur-sm transition-opacity duration-500 ease-in-out"
                 onClick={handleClose}
             />
 
             {/* Modal */}
-            <div className="relative w-full max-w-lg transform overflow-hidden rounded-3xl bg-white dark:bg-zinc-900 p-8 shadow-2xl transition-all duration-500 ease-out animate-slide-up border border-zinc-200 dark:border-zinc-800">
+            <div className="relative w-full max-w-lg transform overflow-hidden rounded-3xl bg-white dark:bg-card p-8 shadow-2xl transition-all duration-500 ease-out animate-slide-up border border-zinc-200 dark:border-border">
                 <button
                     onClick={handleClose}
-                    className="absolute right-6 top-6 text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+                    className="absolute right-6 top-6 text-text-secondary hover:text-zinc-900 dark:hover:text-foreground transition-colors"
                 >
                     <XMarkIcon className="h-6 w-6" />
                 </button>
 
                 {!isSubscribed ? (
                     <div className="text-center">
-                        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white">
+                        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-foreground">
                             <EnvelopeIcon className="h-8 w-8" />
                         </div>
-                        <h2 className="text-3xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase italic">
+                        <h2 className="text-3xl font-black tracking-tighter text-zinc-900 dark:text-foreground uppercase italic">
                             Join the Club
                         </h2>
-                        <p className="mt-4 text-zinc-500 dark:text-zinc-400 font-medium">
-                            Subscribe to our newsletter and get <span className="text-zinc-900 dark:text-white font-bold">10% OFF</span> your first order.
+                        <p className="mt-4 text-text-secondary dark:text-text-secondary font-medium">
+                            Subscribe to our newsletter and get <span className="text-zinc-900 dark:text-foreground font-bold">10% OFF</span> your first order.
                         </p>
 
                         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
@@ -76,16 +76,16 @@ export default function NewsletterPopup() {
                                     placeholder="your@email.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
-                                    className="w-full rounded-2xl border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 py-4 px-6 text-sm focus:border-zinc-900 dark:focus:border-white focus:ring-0 transition-all outline-none"
+                                    className="w-full rounded-2xl border-zinc-200 dark:border-border bg-zinc-50 dark:bg-zinc-800/50 py-4 px-6 text-sm focus:border-zinc-900 dark:focus:border-white focus:ring-0 transition-all outline-none"
                                 />
                             </div>
                             <button
                                 type="submit"
-                                className="w-full rounded-2xl bg-zinc-900 py-4 px-6 text-sm font-bold text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 transition-all shadow-lg active:scale-95"
+                                className="w-full rounded-2xl bg-card py-4 px-6 text-sm font-bold text-foreground hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 transition-all shadow-lg active:scale-95"
                             >
                                 Get My Discount
                             </button>
-                            <p className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">
+                            <p className="text-[10px] text-text-secondary uppercase tracking-widest font-bold">
                                 No spam, just premium style.
                             </p>
                         </form>
@@ -97,10 +97,10 @@ export default function NewsletterPopup() {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
                         </div>
-                        <h2 className="text-2xl font-bold text-zinc-900 dark:text-white uppercase tracking-tight">
+                        <h2 className="text-2xl font-bold text-zinc-900 dark:text-foreground uppercase tracking-tight">
                             You're in!
                         </h2>
-                        <p className="mt-2 text-zinc-500 dark:text-zinc-400 font-medium">
+                        <p className="mt-2 text-text-secondary dark:text-text-secondary font-medium">
                             Check your inbox for your welcome discount code.
                         </p>
                     </div>

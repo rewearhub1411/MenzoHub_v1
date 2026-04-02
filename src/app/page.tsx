@@ -4,6 +4,7 @@ import TrendingProducts from "@/components/TrendingProducts";
 import OffersBanner from "@/components/OffersBanner";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
+import InstagramShop from "@/components/InstagramShop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <TrendingProducts />
       <OffersBanner />
       <Testimonials />
+      <InstagramShop />
       <WhatsAppButton />
     </div>
   );

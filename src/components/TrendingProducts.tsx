@@ -37,7 +37,7 @@ const products = [
     name: "Executive Chino Pants",
     price: 2199,
     originalPrice: 2999,
-    image: "https://images.unsplash.com/photo-1624371414361-e6e9ea580857?q=80&w=1000&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?q=80&w=1000&auto=format&fit=crop",
     rating: 4,
     discount: "26% OFF",
   },
@@ -57,7 +57,7 @@ export default function TrendingProducts() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((product) => (
             <div key={product.id} className="group relative flex flex-col bg-card rounded-2xl overflow-hidden border border-border transition-all hover:shadow-2xl hover:shadow-primary/5">
               {/* Image */}
@@ -73,7 +73,7 @@ export default function TrendingProducts() {
                     {product.discount}
                   </span>
                 </div>
-                <button className="absolute bottom-4 right-4 translate-y-12 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 bg-white text-black p-3 rounded-full shadow-xl hover:bg-primary hover:text-white">
+                <button className="absolute bottom-4 right-4 translate-y-12 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 bg-white text-black p-3 rounded-full shadow-xl hover:bg-primary hover:text-primary">
                   <ShoppingCartIcon className="h-5 w-5" />
                 </button>
               </div>

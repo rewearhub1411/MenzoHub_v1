@@ -32,7 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     if (isAuthorized === null) {
         return (
-            <div className="flex h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950">
+            <div className="flex h-screen items-center justify-center bg-zinc-50 dark:bg-background">
                 <div className="h-8 w-8 animate-spin rounded-full border-4 border-zinc-900 border-t-transparent dark:border-white" />
             </div>
         );
@@ -46,12 +46,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     ];
 
     return (
-        <div className="flex min-h-screen bg-zinc-50 dark:bg-zinc-950">
+        <div className="flex min-h-screen bg-zinc-50 dark:bg-background">
             {/* Sidebar */}
-            <aside className="fixed left-0 top-0 h-full w-64 border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex h-16 items-center px-6 border-b border-zinc-100 dark:border-zinc-800">
-                    <Link href="/" className="text-xl font-black italic uppercase tracking-tighter text-zinc-900 dark:text-white">
-                        MenzoHub. <span className="text-[10px] not-italic font-bold text-zinc-400">ADMIN</span>
+            <aside className="fixed left-0 top-0 h-full w-64 border-r border-zinc-200 bg-white dark:border-border dark:bg-card">
+                <div className="flex h-16 items-center px-6 border-b border-zinc-100 dark:border-border">
+                    <Link href="/" className="text-xl font-black italic uppercase tracking-tighter text-zinc-900 dark:text-foreground">
+                        MenzoHub. <span className="text-[10px] not-italic font-bold text-text-secondary">ADMIN</span>
                     </Link>
                 </div>
 
@@ -63,8 +63,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                                 key={item.name}
                                 href={item.href}
                                 className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold transition-all uppercase tracking-tight ${isActive
-                                    ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-lg"
-                                    : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                                    ? "bg-card text-foreground dark:bg-white dark:text-zinc-900 shadow-lg"
+                                    : "text-text-secondary hover:bg-zinc-100 dark:hover:bg-card"
                                     }`}
                             >
                                 <item.icon className="h-5 w-5" />
@@ -74,10 +74,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     })}
                 </nav>
 
-                <div className="absolute bottom-0 w-full p-4 border-t border-zinc-100 dark:border-zinc-800">
+                <div className="absolute bottom-0 w-full p-4 border-t border-zinc-100 dark:border-border">
                     <button
                         onClick={() => router.push("/")}
-                        className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all uppercase tracking-tight"
+                        className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold text-text-secondary hover:bg-zinc-100 dark:hover:bg-card transition-all uppercase tracking-tight"
                     >
                         <ChevronLeftIcon className="h-5 w-5" />
                         Back to Site

@@ -30,15 +30,15 @@ const categories = [
 
 export default function FeaturedCategories() {
     return (
-        <section className="bg-black px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-b border-zinc-900">
+        <section className="bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-b border-zinc-900">
             <div className="mx-auto max-w-7xl">
                 <div className="sm:flex sm:items-baseline sm:justify-between mb-8 text-center sm:text-left">
-                    <h2 className="text-3xl font-black italic uppercase tracking-tighter text-white sm:text-4xl">
+                    <h2 className="text-3xl font-black italic uppercase tracking-tighter text-foreground sm:text-4xl">
                         Shop by Category
                     </h2>
                     <Link
                         href="/products"
-                        className="hidden sm:block text-sm font-black text-zinc-500 hover:text-primary transition-colors uppercase tracking-[0.2em]"
+                        className="hidden sm:block text-sm font-black text-text-secondary hover:text-primary transition-colors uppercase tracking-[0.2em]"
                     >
                         Browse all categories <span aria-hidden="true">&rarr;</span>
                     </Link>
@@ -59,13 +59,13 @@ export default function FeaturedCategories() {
                         />
                         <div className="absolute inset-0 flex items-end p-6 sm:p-8">
                             <div>
-                                <h3 className="text-xl font-bold text-white sm:text-2xl">
+                                <h3 className="text-xl font-bold text-foreground sm:text-2xl">
                                     <Link href={categories[0].href}>
                                         <span className="absolute inset-0" />
                                         {categories[0].name}
                                     </Link>
                                 </h3>
-                                <p aria-hidden="true" className="mt-2 text-sm text-zinc-300">
+                                <p aria-hidden="true" className="mt-2 text-sm text-foreground/80">
                                     Explore collection
                                 </p>
                             </div>
@@ -86,13 +86,13 @@ export default function FeaturedCategories() {
                         />
                         <div className="absolute inset-0 flex items-end p-6">
                             <div>
-                                <h3 className="text-lg font-bold text-white">
+                                <h3 className="text-lg font-bold text-foreground">
                                     <Link href={categories[1].href}>
                                         <span className="absolute inset-0" />
                                         {categories[1].name}
                                     </Link>
                                 </h3>
-                                <p aria-hidden="true" className="mt-1 text-sm text-zinc-300">
+                                <p aria-hidden="true" className="mt-1 text-sm text-foreground/80">
                                     Explore collection
                                 </p>
                             </div>
@@ -115,7 +115,7 @@ export default function FeaturedCategories() {
                             />
                             <div className="absolute inset-0 flex items-end p-4">
                                 <div>
-                                    <h3 className="text-base font-bold text-white">
+                                    <h3 className="text-base font-bold text-foreground">
                                         <Link href={categories[2].href}>
                                             <span className="absolute inset-0" />
                                             {categories[2].name}
@@ -139,7 +139,7 @@ export default function FeaturedCategories() {
                             />
                             <div className="absolute inset-0 flex items-end p-4">
                                 <div>
-                                    <h3 className="text-base font-bold text-white">
+                                    <h3 className="text-base font-bold text-foreground">
                                         <Link href={categories[3].href}>
                                             <span className="absolute inset-0" />
                                             {categories[3].name}
@@ -154,7 +154,7 @@ export default function FeaturedCategories() {
                 <div className="mt-6 sm:hidden">
                     <Link
                         href="/products"
-                        className="block text-sm font-black text-zinc-500 hover:text-primary transition-colors uppercase tracking-[0.2em]"
+                        className="block text-sm font-black text-text-secondary hover:text-primary transition-colors uppercase tracking-[0.2em]"
                     >
                         Browse all categories <span aria-hidden="true">&rarr;</span>
                     </Link>

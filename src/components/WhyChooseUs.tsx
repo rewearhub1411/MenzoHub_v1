@@ -32,7 +32,7 @@ export default function WhyChooseUs() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit, i) => (
             <div key={i} className="flex flex-col items-center text-center space-y-4 group">
-              <div className="p-4 rounded-2xl bg-section text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110">
+              <div className="p-4 rounded-2xl bg-section text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary group-hover:scale-110">
                 <benefit.icon className="h-8 w-8" />
               </div>
               <div className="space-y-1">

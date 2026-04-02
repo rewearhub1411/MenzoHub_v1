@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from 'next/image';
-import { ShoppingBagIcon, MagnifyingGlassIcon, UserIcon, HeartIcon, SunIcon, MoonIcon } from "@heroicons/react/24/outline";
+import { ShoppingBagIcon, MagnifyingGlassIcon, UserIcon, HeartIcon, SunIcon, MoonIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useTheme } from "@/components/ThemeProvider";
 import { useCartStore } from "@/store/cartStore";
 import { useWishlistStore } from "@/store/wishlistStore";
@@ -17,6 +17,7 @@ export default function Header() {
     const { user, isAdmin } = useAuthStore();
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [isHydrated, setIsHydrated] = useState(false);
     const { theme, toggleTheme } = useTheme();
@@ -56,6 +57,21 @@ export default function Header() {
             : "bg-transparent border-transparent"
         }`}>
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+                
+                {/* Mobile Menu Button */}
+                <div className="flex items-center md:hidden pr-2">
+                    <button
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        className="p-2 text-foreground/70 hover:text-primary transition-colors focus:outline-none"
+                    >
+                        {isMobileMenuOpen ? (
+                            <XMarkIcon className="h-6 w-6" />
+                        ) : (
+                            <Bars3Icon className="h-6 w-6" />
+                        )}
+                    </button>
+                </div>
+
                 {/* Logo */}
                 <div className="flex flex-1 items-center">
                     <Link href="/" className="flex items-center gap-2 group">
@@ -64,7 +80,7 @@ export default function Header() {
                                 src="/logo.png"
                                 alt="Menzo Hub Men's Wear"
                                 fill
-                                className="object-contain object-left"
+                                className="object-contain object-left md:object-left"
                                 priority
                             />
                         </div>
@@ -95,11 +111,11 @@ export default function Header() {
                                 <input
                                     autoFocus
                                     type="text"
-                                    placeholder="Search products..."
+                                    placeholder="Search..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     onBlur={() => !searchQuery && setIsSearchOpen(false)}
-                                    className="w-32 sm:w-48 lg:w-64 rounded-full border-zinc-300 py-1.5 pl-4 pr-10 text-sm focus:ring-zinc-900 dark:bg-zinc-900 dark:border-zinc-700 dark:text-white dark:focus:ring-white transition-all outline-none"
+                                    className="w-24 sm:w-48 lg:w-64 rounded-full border-zinc-300 py-1.5 pl-4 pr-10 text-sm focus:ring-zinc-900 dark:bg-zinc-900 dark:border-zinc-700 dark:text-white dark:focus:ring-white transition-all outline-none"
                                 />
                                 <button type="submit" className="absolute right-2 px-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-white">
                                     <MagnifyingGlassIcon className="h-5 w-5" />
@@ -118,7 +134,7 @@ export default function Header() {
 
                     <Link
                         href="/wishlist"
-                        className="group relative flex items-center text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors p-2"
+                        className="hidden sm:flex group relative items-center text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors p-2"
                     >
                         <span className="sr-only">Wishlist</span>
                         <HeartIcon className="h-6 w-6" />
@@ -129,7 +145,7 @@ export default function Header() {
                         )}
                     </Link>
 
-                    <div className="relative">
+                    <div className="relative hidden sm:block">
                         <button
                             onClick={() => user ? setIsAccountMenuOpen(!isAccountMenuOpen) : router.push("/login")}
                             className="text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white transition-colors p-2 focus:outline-none"
@@ -212,6 +228,34 @@ export default function Header() {
                     </button>
                 </div>
             </div>
+
+            {/* Mobile Navigation Panel */}
+            {isMobileMenuOpen && (
+                <div className="md:hidden absolute top-16 left-0 w-full bg-background/95 backdrop-blur-md border-b border-border shadow-lg z-40">
+                    <nav className="flex flex-col py-4 px-6 gap-4">
+                        <Link href="/products" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-bold text-foreground/80 hover:text-primary transition-colors uppercase tracking-widest border-b border-border pb-2">
+                            New Arrivals
+                        </Link>
+                        <Link href="/products" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-bold text-foreground/80 hover:text-primary transition-colors uppercase tracking-widest border-b border-border pb-2">
+                            Shop All
+                        </Link>
+                        <Link href="/products" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-bold text-foreground/80 hover:text-primary transition-colors uppercase tracking-widest border-b border-border pb-2">
+                            Accessories
+                        </Link>
+                        <Link href="/products" onClick={() => setIsMobileMenuOpen(false)} className="text-sm font-bold text-foreground/80 hover:text-primary transition-colors uppercase tracking-widest border-b border-border pb-2">
+                            Collections
+                        </Link>
+                        <div className="flex justify-between items-center pt-2">
+                             <Link href="/wishlist" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2 text-sm font-bold text-foreground/80 hover:text-primary transition-colors uppercase tracking-widest">
+                                <HeartIcon className="h-5 w-5" /> Wishlist
+                            </Link>
+                            <button onClick={() => { setIsMobileMenuOpen(false); user ? router.push("/account") : router.push("/login"); }} className="flex items-center gap-2 text-sm font-bold text-foreground/80 hover:text-primary transition-colors uppercase tracking-widest">
+                                <UserIcon className="h-5 w-5" /> Account
+                            </button>
+                        </div>
+                    </nav>
+                </div>
+            )}
         </header>
     );
 }

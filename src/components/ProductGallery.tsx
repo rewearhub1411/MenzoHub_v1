@@ -25,9 +25,9 @@ export default function ProductGallery({ images }: ProductGalleryProps) {
                     <button
                         key={index}
                         onClick={() => setMainImage(image)}
-                        className={`relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-md bg-black text-sm font-medium uppercase hover:bg-zinc-900 focus:outline-none focus:ring focus:ring-opacity-50 focus:ring-offset-4 ${mainImage?.src === image?.src
+                        className={`relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-md bg-background text-sm font-medium uppercase hover:bg-card focus:outline-none focus:ring focus:ring-opacity-50 focus:ring-offset-4 ${mainImage?.src === image?.src
                             ? "ring-2 ring-primary border-transparent"
-                            : "border border-zinc-800"
+                            : "border border-border"
                             }`}
                     >
                         <span className="sr-only">View image {index + 1}</span>
@@ -45,7 +45,7 @@ export default function ProductGallery({ images }: ProductGalleryProps) {
 
             {/* Main Image */}
             <div className="aspect-h-1 aspect-w-1 w-full flex-1">
-                <div className="relative h-full w-full rounded-lg overflow-hidden bg-zinc-900 aspect-square">
+                <div className="relative h-full w-full rounded-lg overflow-hidden bg-card aspect-square">
                     <Image
                         src={mainImage.src}
                         alt={mainImage.alt}

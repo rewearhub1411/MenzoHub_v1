@@ -77,14 +77,14 @@ export default async function ProductPage({ params }: PageProps) {
     }
 
     return (
-        <div className="bg-black px-4 sm:px-6 lg:px-8 min-h-screen">
+        <div className="bg-background px-4 sm:px-6 lg:px-8 min-h-screen">
             <div className="mx-auto max-w-2xl py-8 sm:py-16 lg:max-w-7xl">
 
                 {/* Breadcrumbs */}
                 <nav aria-label="Breadcrumb" className="mb-8 hidden sm:flex">
                     <ol role="list" className="flex items-center space-x-2">
                         <li>
-                            <Link href="/" className="text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white transition-all italic">
+                            <Link href="/" className="text-[10px] font-black uppercase tracking-widest text-text-secondary hover:text-foreground transition-all italic">
                                 Home
                             </Link>
                         </li>
@@ -93,7 +93,7 @@ export default async function ProductPage({ params }: PageProps) {
                                 <svg width={16} height={20} viewBox="0 0 16 20" fill="currentColor" aria-hidden="true" className="h-5 w-4 text-zinc-800">
                                     <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
                                 </svg>
-                                <Link href="/products" className="ml-2 text-[10px] font-black uppercase tracking-widest text-zinc-400 hover:text-white transition-all italic">
+                                <Link href="/products" className="ml-2 text-[10px] font-black uppercase tracking-widest text-text-secondary hover:text-foreground transition-all italic">
                                     Collection
                                 </Link>
                             </div>
@@ -103,7 +103,7 @@ export default async function ProductPage({ params }: PageProps) {
                                 <svg width={16} height={20} viewBox="0 0 16 20" fill="currentColor" aria-hidden="true" className="h-5 w-4 text-zinc-800">
                                     <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
                                 </svg>
-                                <span aria-current="page" className="ml-2 text-[10px] font-black uppercase tracking-widest text-white italic">
+                                <span aria-current="page" className="ml-2 text-[10px] font-black uppercase tracking-widest text-foreground italic">
                                     {product.name}
                                 </span>
                             </div>

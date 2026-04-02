@@ -72,13 +72,13 @@ export default function Footer() {
                                 />
                             </div>
                         </Link>
-                        <p className="text-sm font-bold text-zinc-500 uppercase tracking-widest leading-relaxed">
+                        <p className="text-sm font-bold text-text-secondary uppercase tracking-widest leading-relaxed">
                             Premium essentials for the modern man. <br />
                             Crafted with precision, designed for style.
                         </p>
                         <div className="flex space-x-6">
                             {navigation.social.map((item) => (
-                                <Link key={item.name} href={item.href} className="text-zinc-500 hover:text-primary transition-colors">
+                                <Link key={item.name} href={item.href} className="text-text-secondary hover:text-primary transition-colors">
                                     <span className="sr-only">{item.name}</span>
                                     <item.icon className="h-5 w-5" aria-hidden="true" />
                                 </Link>
@@ -89,11 +89,11 @@ export default function Footer() {
                     <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
                         <div className="md:grid md:grid-cols-2 md:gap-8">
                             <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 mb-6 italic">Shop</h3>
+                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-text-secondary mb-6 italic">Shop</h3>
                                 <ul role="list" className="space-y-4">
                                     {navigation.shop.map((item) => (
                                         <li key={item.name}>
-                                            <Link href={item.href} className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors">
+                                            <Link href={item.href} className="text-[10px] font-bold uppercase tracking-widest text-text-secondary hover:text-foreground transition-colors">
                                                 {item.name}
                                             </Link>
                                         </li>
@@ -101,11 +101,11 @@ export default function Footer() {
                                 </ul>
                             </div>
                             <div className="mt-12 md:mt-0">
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 mb-6 italic">Support</h3>
+                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-text-secondary mb-6 italic">Support</h3>
                                 <ul role="list" className="space-y-4">
                                     {navigation.support.map((item) => (
                                         <li key={item.name}>
-                                            <Link href={item.href} className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors">
+                                            <Link href={item.href} className="text-[10px] font-bold uppercase tracking-widest text-text-secondary hover:text-foreground transition-colors">
                                                 {item.name}
                                             </Link>
                                         </li>
@@ -116,11 +116,11 @@ export default function Footer() {
 
                         <div className="md:grid md:grid-cols-2 md:gap-8">
                             <div>
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 mb-6 italic">Visit Us</h3>
+                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-text-secondary mb-6 italic">Visit Us</h3>
                                 <ul role="list" className="space-y-4">
                                     {navigation.location.map((item) => (
                                         <li key={item.name}>
-                                            <Link href={item.href} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-white transition-colors leading-relaxed">
+                                            <Link href={item.href} target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold uppercase tracking-widest text-text-secondary hover:text-foreground transition-colors leading-relaxed">
                                                 {item.name}
                                             </Link>
                                         </li>
@@ -128,8 +128,8 @@ export default function Footer() {
                                 </ul>
                             </div>
                             <div className="mt-12 md:mt-0">
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 mb-6 italic">Newsletter</h3>
-                                <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-6 leading-relaxed">
+                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-text-secondary mb-6 italic">Newsletter</h3>
+                                <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest mb-6 leading-relaxed">
                                     Join the Menzo Club for exclusive <br /> early access and style tips.
                                 </p>
                                 <form className="flex flex-col sm:flex-row max-w-md gap-3">
@@ -140,7 +140,7 @@ export default function Footer() {
                                         type="email"
                                         autoComplete="email"
                                         required
-                                        className="min-w-0 flex-auto rounded-xl border-0 bg-zinc-900 px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-white ring-1 ring-inset ring-zinc-800 focus:ring-2 focus:ring-primary outline-none"
+                                        className="min-w-0 flex-auto rounded-xl border-0 bg-card px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-foreground ring-1 ring-inset ring-zinc-800 focus:ring-2 focus:ring-primary outline-none"
                                         placeholder="YOUR EMAIL"
                                     />
                                     <button
@@ -157,12 +157,12 @@ export default function Footer() {
             </div>
 
             <div className="mx-auto max-w-7xl px-6 py-8 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400 italic">
+                <p className="text-[10px] font-black uppercase tracking-widest text-text-secondary italic">
                     &copy; {new Date().getFullYear()} MenzoHub Store. Built for Excellence.
                 </p>
                 <div className="flex items-center gap-6">
-                    <Link href="#" className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors italic">Privacy</Link>
-                    <Link href="#" className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors italic">Terms</Link>
+                    <Link href="#" className="text-[10px] font-black uppercase tracking-widest text-text-secondary hover:text-foreground transition-colors italic">Privacy</Link>
+                    <Link href="#" className="text-[10px] font-black uppercase tracking-widest text-text-secondary hover:text-foreground transition-colors italic">Terms</Link>
                 </div>
             </div>
         </footer>

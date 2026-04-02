@@ -52,7 +52,7 @@ export default function ProductCard({ product, showRemove = false, onRemove }: P
     return (
         <div className="group relative flex flex-col">
             {/* Image Container */}
-            <Link href={`/product/${product.id}`} className="block relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-zinc-900 border border-zinc-900 shadow-sm transition-all duration-500 ease-in-out">
+            <Link href={`/product/${product.id}`} className="block relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-card border border-zinc-900 shadow-sm transition-all duration-500 ease-in-out">
                 <Image
                     src={product.imageSrc}
                     alt={product.imageAlt}
@@ -86,12 +86,12 @@ export default function ProductCard({ product, showRemove = false, onRemove }: P
                 {/* Wishlist Toggle */}
                 <button
                     onClick={handleWishlistToggle}
-                    className="absolute top-4 left-4 p-2.5 rounded-full bg-black/50 backdrop-blur-md shadow-sm hover:scale-110 hover:bg-black/80 transition-all active:scale-95 z-20 border border-zinc-800"
+                    className="absolute top-4 left-4 p-2.5 rounded-full bg-black/50 backdrop-blur-md shadow-sm hover:scale-110 hover:bg-black/80 transition-all active:scale-95 z-20 border border-border"
                 >
                     {isWishlisted ? (
                         <HeartIconSolid className="h-5 w-5 text-primary" />
                     ) : (
-                        <HeartIcon className="h-5 w-5 text-white" />
+                        <HeartIcon className="h-5 w-5 text-foreground" />
                     )}
                 </button>
             </Link>
@@ -99,17 +99,17 @@ export default function ProductCard({ product, showRemove = false, onRemove }: P
             {/* Content info */}
             <div className="mt-5 flex flex-col gap-1">
                 <div className="flex justify-between items-start">
-                    <h3 className="text-sm font-black text-white uppercase tracking-tighter group-hover:text-primary transition-colors italic">
+                    <h3 className="text-sm font-black text-foreground uppercase tracking-tighter group-hover:text-primary transition-colors italic">
                         <Link href={`/product/${product.id}`}>
                             {product.name}
                         </Link>
                     </h3>
-                    <p className="text-sm font-black text-white tracking-tighter">
+                    <p className="text-sm font-black text-foreground tracking-tighter">
                         ₹{Number(product.price).toLocaleString()}
                     </p>
                 </div>
                 <div className="flex items-center justify-between">
-                    <p className="text-[10px] text-zinc-500 font-black tracking-[0.2em] uppercase">{product.category}</p>
+                    <p className="text-[10px] text-text-secondary font-black tracking-[0.2em] uppercase">{product.category}</p>
                     {showRemove && onRemove && (
                         <button
                             onClick={() => onRemove(product.id as any)}

@@ -35,18 +35,18 @@ export default function RelatedProducts({ currentProductId, category }: RelatedP
     if (!isLoading && related.length === 0) return null;
 
     return (
-        <section className="mt-24 border-t border-zinc-100 dark:border-zinc-800 pt-16">
+        <section className="mt-24 border-t border-zinc-100 dark:border-border pt-16">
             <div className="flex items-center justify-between mb-10">
-                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-zinc-900 dark:text-white">
+                <h2 className="text-3xl font-black uppercase italic tracking-tighter text-zinc-900 dark:text-foreground">
                     You Might Also Like
                 </h2>
                 <div className="h-0.5 flex-1 mx-8 bg-zinc-100 dark:bg-zinc-800" />
             </div>
 
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
                 {isLoading ? (
                     [1, 2, 3, 4].map((i) => (
-                        <div key={i} className="aspect-[4/5] rounded-3xl bg-zinc-100 dark:bg-zinc-900 animate-pulse" />
+                        <div key={i} className="aspect-[4/5] rounded-3xl bg-zinc-100 dark:bg-card animate-pulse" />
                     ))
                 ) : (
                     related.map((product) => (
