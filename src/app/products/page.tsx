@@ -27,6 +27,7 @@ function ProductsContent() {
     const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "");
     const [sortBy, setSortBy] = useState("newest");
     const [isFilterOpen, setIsFilterOpen] = useState(false);
+    const categoryParam = searchParams.get("category");
 
     useEffect(() => {
         async function loadProducts() {
@@ -43,6 +44,18 @@ function ProductsContent() {
         loadProducts();
     }, []);
 
+    // Pre-select category from URL param once products are loaded
+    useEffect(() => {
+        if (categoryParam && allProducts.length > 0) {
+            const matched = allProducts.find(
+                p => p.category?.trim().toLowerCase() === categoryParam.toLowerCase()
+            );
+            if (matched) {
+                setSelectedCategory(matched.category.trim().toUpperCase());
+            }
+        }
+    }, [categoryParam, allProducts]);
+
     // Derive dynamic categories from loaded products
     const dynamicCategories = useMemo(() => {
         const cats = Array.from(new Set(allProducts.map(p => p.category?.trim().toUpperCase()).filter(Boolean)));
@@ -57,7 +70,8 @@ function ProductsContent() {
         if (searchQuery) {
             result = result.filter(p =>
                 p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                p.category.toLowerCase().includes(searchQuery.toLowerCase())
+                p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                (p.description && p.description.toLowerCase().includes(searchQuery.toLowerCase()))
             );
         }
 

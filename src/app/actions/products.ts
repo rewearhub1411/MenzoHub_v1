@@ -167,3 +167,45 @@ export async function addProducts(productsData: any[]) {
         return { success: false, error: error.message || "Failed to add products." };
     }
 }
+
+export async function getTrendingProducts() {
+    try {
+        const supabase = await createServerClient(false);
+        const { data, error } = await supabase
+            .from('products')
+            .select('*')
+            .eq('is_trending', true)
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        return { success: true, products: data };
+    } catch (error: any) {
+        console.error("Error fetching trending products:", error);
+        return { success: false, error: error.message || "Failed to fetch trending products." };
+    }
+}
+
+export async function toggleTrending(productId: string, isTrending: boolean) {
+    try {
+        const isAdmin = await isAdminServer();
+        if (!isAdmin) throw new Error("Unauthorized");
+
+        const supabase = await createServerClient();
+        const { data, error } = await supabase
+            .from('products')
+            .update({ is_trending: isTrending })
+            .eq('id', productId)
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        revalidatePath('/');
+        revalidatePath('/admin/products');
+
+        return { success: true, product: data };
+    } catch (error: any) {
+        console.error("Error toggling trending:", error);
+        return { success: false, error: error.message || "Failed to toggle trending status." };
+    }
+}

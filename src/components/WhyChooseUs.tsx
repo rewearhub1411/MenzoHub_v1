@@ -29,10 +29,10 @@ export default function WhyChooseUs() {
   return (
     <section className="bg-background py-24 border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit, i) => (
             <div key={i} className="flex flex-col items-center text-center space-y-4 group">
-              <div className="p-4 rounded-2xl bg-section text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary group-hover:scale-110">
+              <div className="p-4 rounded-2xl bg-section text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-110">
                 <benefit.icon className="h-8 w-8" />
               </div>
               <div className="space-y-1">

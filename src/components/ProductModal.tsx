@@ -33,7 +33,11 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
         colors: [] as ColorVariant[],
         sizes: [] as SizeVariant[],
         stock_quantity: 0,
-        is_featured: false
+        is_featured: false,
+        is_trending: false,
+        brand: "",
+        original_price: 0,
+        discount: ""
     });
     const [isUploading, setIsUploading] = useState(false);
     const [sizeType, setSizeType] = useState<'alpha' | 'numeric'>('alpha');
@@ -59,7 +63,11 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                 colors: Array.isArray(product.colors) ? product.colors : [],
                 sizes: Array.isArray(product.sizes) ? product.sizes : [],
                 stock_quantity: product.stock_quantity || 0,
-                is_featured: product.is_featured || false
+                is_featured: product.is_featured || false,
+                is_trending: product.is_trending || false,
+                brand: product.brand || "",
+                original_price: product.original_price || 0,
+                discount: product.discount || ""
             });
             // Detect size type
             const existingSizes = product.sizes || [];
@@ -77,7 +85,11 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                 colors: [],
                 sizes: [],
                 stock_quantity: 0,
-                is_featured: false
+                is_featured: false,
+                is_trending: false,
+                brand: "",
+                original_price: 0,
+                discount: ""
             });
         }
     }, [product, isOpen]);
@@ -159,7 +171,18 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                         </div>
 
                         <div>
-                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Base Price (₹)</label>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Brand Name</label>
+                            <input
+                                type="text"
+                                value={formData.brand}
+                                onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold uppercase tracking-tight focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-background dark:text-foreground outline-none"
+                                placeholder="e.g. CAMPUS SUTRA"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Selling Price (₹)</label>
                             <input
                                 type="number"
                                 required
@@ -169,7 +192,46 @@ export default function ProductModal({ isOpen, onClose, onSave, product }: Produ
                             />
                         </div>
 
-                        <div className="col-span-2">
+                        <div>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Original Price (₹) - Strikethrough</label>
+                            <input
+                                type="number"
+                                value={formData.original_price}
+                                onChange={(e) => setFormData({ ...formData, original_price: parseFloat(e.target.value) })}
+                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold italic focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-background dark:text-foreground outline-none"
+                                placeholder="e.g. 1499"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Discount Tag</label>
+                            <input
+                                type="text"
+                                value={formData.discount}
+                                onChange={(e) => setFormData({ ...formData, discount: e.target.value })}
+                                className="mt-2 w-full rounded-xl border-zinc-200 p-3 text-sm font-bold focus:ring-2 focus:ring-zinc-900 dark:border-border dark:bg-background dark:text-foreground outline-none"
+                                placeholder="e.g. 80% off"
+                            />
+                        </div>
+
+                        {/* Trending Toggle */}
+                        <div className="col-span-1 sm:col-span-2 flex items-center gap-4 py-2">
+                            <label className="relative inline-flex items-center cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={formData.is_trending}
+                                    onChange={(e) => setFormData({ ...formData, is_trending: e.target.checked })}
+                                    className="sr-only peer"
+                                />
+                                <div className="w-11 h-6 bg-zinc-200 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-zinc-600 peer-checked:bg-orange-500"></div>
+                            </label>
+                            <div>
+                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">🔥 Mark as Trending</span>
+                                <p className="text-[9px] text-text-secondary mt-0.5">This product will appear in the &quot;Trending Now&quot; section on the homepage</p>
+                            </div>
+                        </div>
+
+                        <div className="col-span-1 sm:col-span-2">
                             <label className="text-[10px] font-black uppercase tracking-[0.2em] text-text-secondary">Description</label>
                             <textarea
                                 rows={2}

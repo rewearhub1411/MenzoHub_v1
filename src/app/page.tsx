@@ -1,7 +1,6 @@
 import Hero from "@/components/Hero";
 import Categories from "@/components/Categories";
 import TrendingProducts from "@/components/TrendingProducts";
-import OffersBanner from "@/components/OffersBanner";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
 import InstagramShop from "@/components/InstagramShop";
@@ -14,7 +13,6 @@ export default function Home() {
       <WhyChooseUs />
       <Categories />
       <TrendingProducts />
-      <OffersBanner />
       <Testimonials />
       <InstagramShop />
       <WhatsAppButton />

@@ -7,12 +7,16 @@ export type Product = {
     imageAlt: string;
     category: string;
     isFeatured: boolean;
+    isTrending?: boolean;
     color?: string;
     colors?: { name: string; images: string[] }[];
     sizes?: { name: string; price: number; stock: number }[];
     additional_images?: string[];
     salesCount?: number;
     stock_quantity?: number;
+    brand?: string;
+    original_price?: number | string;
+    discount?: string;
 };
 
 export const products: Product[] = [
@@ -69,9 +73,13 @@ export function mapSupabaseProduct(sp: any): Product {
         imageAlt: sp.name,
         category: sp.category || "Uncategorized",
         isFeatured: sp.is_featured || false,
+        isTrending: sp.is_trending || false,
         stock_quantity: sp.stock_quantity || 0,
         colors: Array.isArray(sp.colors) ? sp.colors : [],
         sizes: Array.isArray(sp.sizes) ? sp.sizes : [],
         additional_images: sp.additional_images || [],
+        brand: sp.brand || "",
+        original_price: sp.original_price || null,
+        discount: sp.discount || ""
     };
 }

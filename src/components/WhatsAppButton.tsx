@@ -1,7 +1,7 @@
 "use client";
 
 export default function WhatsAppButton() {
-  const phoneNumber = "911234567890"; // Replace with actual number
+  const phoneNumber = "917723087734"; // Replace with actual number
   const message = "Hello MenzoHub! I'm interested in your premium collection.";
 
   const handleWhatsAppClick = () => {

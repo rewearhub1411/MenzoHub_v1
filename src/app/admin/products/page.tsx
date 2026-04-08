@@ -7,7 +7,8 @@ import {
     addProduct,
     updateProduct,
     deleteProduct,
-    addProducts
+    addProducts,
+    toggleTrending
 } from "@/app/actions/products";
 import {
     PlusIcon,
@@ -15,7 +16,8 @@ import {
     TrashIcon,
     MagnifyingGlassIcon,
     FunnelIcon,
-    ArrowUpOnSquareIcon
+    ArrowUpOnSquareIcon,
+    FireIcon
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -205,6 +207,7 @@ export default function AdminProducts() {
                                     <th className="px-6 pb-2">Category</th>
                                     <th className="px-6 pb-2">Price</th>
                                     <th className="px-6 pb-2">Inventory</th>
+                                    <th className="px-6 pb-2 text-center">Trending</th>
                                     <th className="px-6 pb-2 text-right">Actions</th>
                                 </tr>
                             </thead>
@@ -212,7 +215,7 @@ export default function AdminProducts() {
                                 {isLoading ? (
                                     [1, 2, 3].map(i => (
                                         <tr key={i} className="animate-pulse">
-                                            <td colSpan={5} className="px-6 py-8 bg-zinc-50 dark:bg-zinc-800/20 rounded-xl" />
+                                            <td colSpan={6} className="px-6 py-8 bg-zinc-50 dark:bg-zinc-800/20 rounded-xl" />
                                         </tr>
                                     ))
                                 ) : filteredProducts.length > 0 ? (
@@ -263,6 +266,25 @@ export default function AdminProducts() {
                                                     <span className="text-xs font-bold text-zinc-900 dark:text-foreground">{product.stock_quantity}</span>
                                                 </div>
                                             </td>
+                                            <td className="px-6 py-4 text-center">
+                                                <button
+                                                    onClick={async () => {
+                                                        const newVal = !product.is_trending;
+                                                        const result = await toggleTrending(product.id, newVal);
+                                                        if (result.success) {
+                                                            setProducts(products.map(p => p.id === product.id ? { ...p, is_trending: newVal } : p));
+                                                        }
+                                                    }}
+                                                    className={`p-2 rounded-xl transition-all border ${
+                                                        product.is_trending
+                                                            ? 'text-orange-500 bg-orange-50 border-orange-200 dark:bg-orange-900/20 dark:border-orange-800'
+                                                            : 'text-text-secondary border-transparent hover:text-orange-500 hover:bg-orange-50 dark:hover:bg-orange-900/20'
+                                                    }`}
+                                                    title={product.is_trending ? 'Remove from Trending' : 'Add to Trending'}
+                                                >
+                                                    <FireIcon className="h-5 w-5" />
+                                                </button>
+                                            </td>
                                             <td className="px-6 py-4 text-right">
                                                 <div className="flex justify-end gap-2">
                                                     <button
@@ -283,7 +305,7 @@ export default function AdminProducts() {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={5} className="px-6 py-12 text-center text-text-secondary font-bold uppercase tracking-widest italic">
+                                        <td colSpan={6} className="px-6 py-12 text-center text-text-secondary font-bold uppercase tracking-widest italic">
                                             No products found
                                         </td>
                                     </tr>

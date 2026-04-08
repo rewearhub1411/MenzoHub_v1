@@ -37,12 +37,14 @@ export default function Hero() {
             >
               Shop Now
             </Link>
-            <Link 
-              href="/products" 
+            <a 
+              href="https://maps.app.goo.gl/e5poSmEifhsrVXQU6" 
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-foreground/20 bg-background/20 px-8 py-4 text-sm font-bold uppercase tracking-widest backdrop-blur-md transition-all hover:bg-background/40 hover:border-foreground/40 hover:scale-105 active:scale-95"
             >
-              Explore Collection
-            </Link>
+              Visit Our Shop
+            </a>
           </div>
         </div>
       </div>
